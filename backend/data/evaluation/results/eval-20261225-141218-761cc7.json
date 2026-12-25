@@ -1,0 +1,3266 @@
+{
+  "run_id": "eval-20261225-141218-761cc7",
+  "created_at": "2026-12-25T14:12:47.115870+00:00",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "llm_provider": null,
+  "llm_model": null,
+  "summary": {
+    "dataset_size": 54,
+    "evaluated_count": 54,
+    "mode": "retrieval",
+    "retrieval_strategy": "dense",
+    "use_reranker": false,
+    "top_k": 6,
+    "recall_at_3": 0.91,
+    "recall_at_5": 0.98,
+    "precision_at_3": 0.38,
+    "precision_at_5": 0.292,
+    "mrr": 0.6533,
+    "answer_correctness": null,
+    "groundedness": null,
+    "citation_accuracy": null,
+    "abstention_accuracy": 0.0,
+    "avg_retrieval_latency_ms": 521.123,
+    "p95_retrieval_latency_ms": 111.4,
+    "avg_total_latency_ms": 521.123,
+    "error_rate": 0.0,
+    "total_tokens": 0,
+    "estimated_cost_usd": 0.0
+  },
+  "by_category": {
+    "ambiguous_conflict": {
+      "mrr": 0.65,
+      "recall_at_3": 0.8,
+      "precision_at_3": 0.4,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.32
+    },
+    "direct_factual": {
+      "mrr": 0.6667,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3889,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.3
+    },
+    "explicit_exclusion": {
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    "follow_up": {
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.4444,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.3
+    },
+    "multi_section": {
+      "mrr": 0.5972,
+      "recall_at_3": 0.5833,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.3667
+    },
+    "numerical_table": {
+      "mrr": 0.9,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3666,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.26
+    },
+    "out_of_kb": {
+      "abstention_accuracy": 0.0
+    },
+    "policy_exception": {
+      "mrr": 0.5417,
+      "recall_at_3": 0.875,
+      "precision_at_3": 0.375,
+      "recall_at_5": 0.875,
+      "precision_at_5": 0.275
+    }
+  },
+  "cases": [
+    {
+      "id": "EV-001",
+      "category": "direct_factual",
+      "question": "What is the minimum and maximum deposit amount for a single FinBase Fixed Deposit booking?",
+      "standalone_query": "What is the minimum and maximum deposit amount for a single FinBase Fixed Deposit booking?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8832,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8682,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "2",
+          "page_number": 2,
+          "relevance_score": 0.7992,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7888,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7822,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 22977.07,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-002",
+      "category": "direct_factual",
+      "question": "What is the minimum purchase amount and purity of FinBase 24K Digital Gold?",
+      "standalone_query": "What is the minimum purchase amount and purity of FinBase 24K Digital Gold?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "5"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8714,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.8625,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7466,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7399,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7271,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 101.21,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-003",
+      "category": "direct_factual",
+      "question": "What is the UPI transfer limit during the first 24 hours after resetting my PIN?",
+      "standalone_query": "What is the UPI transfer limit during the first 24 hours after resetting my PIN?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8708,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.834,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7562,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7526,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7385,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 98.92,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-004",
+      "category": "direct_factual",
+      "question": "Why did my UPI payment fail with response code U69?",
+      "standalone_query": "Why did my UPI payment fail with response code U69?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "4",
+            "23"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8477,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7109,
+          "content_role": "ops_standard_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7021,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6928,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6891,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 97.03,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "id": "EV-005",
+      "category": "direct_factual",
+      "question": "Does the FinBase Neo Credit Card have any joining or annual fee?",
+      "standalone_query": "Does the FinBase Neo Credit Card have any joining or annual fee?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "1.1",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8814,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.1",
+          "page_number": 1,
+          "relevance_score": 0.8376,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8011,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.2",
+          "page_number": 2,
+          "relevance_score": 0.7929,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7928,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 85.42,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-006",
+      "category": "direct_factual",
+      "question": "How is the Minimum Amount Due (MAD) calculated on FinBase credit cards?",
+      "standalone_query": "How is the Minimum Amount Due (MAD) calculated on FinBase credit cards?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "3.2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.2",
+          "page_number": 2,
+          "relevance_score": 0.9337,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.8875,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.822,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7685,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.7623,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 99.25,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-007",
+      "category": "direct_factual",
+      "question": "What is the minimum average balance requirement for a FinBase Digital Savings Account?",
+      "standalone_query": "What is the minimum average balance requirement for a FinBase Digital Savings Account?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "1",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8843,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8709,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8301,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.8048,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7959,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 104.01,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-008",
+      "category": "direct_factual",
+      "question": "On which dates is savings account interest credited?",
+      "standalone_query": "On which dates is savings account interest credited?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8012,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "2",
+          "page_number": 1,
+          "relevance_score": 0.7462,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6792,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6768,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.6721,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 87.33,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-009",
+      "category": "direct_factual",
+      "question": "What is the minimum CIBIL or Experian credit score required for a FinBase Personal Loan?",
+      "standalone_query": "What is the minimum CIBIL or Experian credit score required for a FinBase Personal Loan?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "2.3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8995,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2.3",
+          "page_number": 2,
+          "relevance_score": 0.8459,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7715,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7677,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.1",
+          "page_number": 2,
+          "relevance_score": 0.76,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 107.77,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-010",
+      "category": "direct_factual",
+      "question": "How many days does it take to receive a digital NOC after closing a personal loan?",
+      "standalone_query": "How many days does it take to receive a digital NOC after closing a personal loan?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "6.3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.3",
+          "page_number": 3,
+          "relevance_score": 0.8069,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7118,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7056,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6851,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6791,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.08,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-011",
+      "category": "direct_factual",
+      "question": "What are the operating hours for FinBase Video KYC agents?",
+      "standalone_query": "What are the operating hours for FinBase Video KYC agents?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.8455,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.7829,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7111,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.7105,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7082,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 100.43,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-012",
+      "category": "direct_factual",
+      "question": "What is the 24/7 toll-free fraud helpline number for FinBase?",
+      "standalone_query": "What is the 24/7 toll-free fraud helpline number for FinBase?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "6"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8276,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "6",
+          "page_number": 2,
+          "relevance_score": 0.7798,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.7121,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "22",
+          "page_number": 9,
+          "relevance_score": 0.7052,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7043,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.63,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-013",
+      "category": "numerical_table",
+      "question": "What is the FD interest rate for regular customers and senior citizens on a 1 year to less than 2 years tenure?",
+      "standalone_query": "What is the FD interest rate for regular customers and senior citizens on a 1 year to less than 2 years tenure?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7356,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.724,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.684,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.6826,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.1",
+          "page_number": 2,
+          "relevance_score": 0.6795,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 118.35,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-014",
+      "category": "numerical_table",
+      "question": "What TDS rate applies if my annual FD interest exceeds ₹40,000 without a linked PAN?",
+      "standalone_query": "What TDS rate applies if my annual FD interest exceeds ₹40,000 without a linked PAN?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.7878,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7248,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7003,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.6981,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6971,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.56,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-015",
+      "category": "numerical_table",
+      "question": "What is the minimum SIP amount and redemption turnaround for direct mutual funds on FinBase Wealth?",
+      "standalone_query": "What is the minimum SIP amount and redemption turnaround for direct mutual funds on FinBase Wealth?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "4"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.8935,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7959,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "6",
+          "page_number": 2,
+          "relevance_score": 0.7516,
+          "content_role": "ops_standard_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7391,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7349,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 101.07,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-016",
+      "category": "numerical_table",
+      "question": "What is the auto-reversal SLA and delay compensation for a failed ATM cash withdrawal where cash was not dispensed?",
+      "standalone_query": "What is the auto-reversal SLA and delay compensation for a failed ATM cash withdrawal where cash was not dispensed?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "2",
+          "page_number": 1,
+          "relevance_score": 0.77,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.7587,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7201,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.6925,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6651,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 101.27,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-017",
+      "category": "numerical_table",
+      "question": "What is the late payment fee on a FinBase credit card if the balance due is ₹7,500?",
+      "standalone_query": "What is the late payment fee on a FinBase credit card if the balance due is ₹7,500?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7921,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7908,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7842,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7683,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "4",
+          "page_number": 3,
+          "relevance_score": 0.7552,
+          "content_role": "ops_standard_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 103.62,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-018",
+      "category": "numerical_table",
+      "question": "What is the monthly finance charge and effective annual APR on unpaid FinBase credit card balances?",
+      "standalone_query": "What is the monthly finance charge and effective annual APR on unpaid FinBase credit card balances?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "3.3",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.8678,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8149,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7547,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.1",
+          "page_number": 2,
+          "relevance_score": 0.7484,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7449,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.84,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-019",
+      "category": "numerical_table",
+      "question": "What interest rate applies to each slab of a ₹5,00,000 FinBase Digital Savings Account balance?",
+      "standalone_query": "What interest rate applies to each slab of a ₹5,00,000 FinBase Digital Savings Account balance?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "2",
+          "page_number": 2,
+          "relevance_score": 0.8547,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8233,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8039,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8012,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.8009,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 98.64,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-020",
+      "category": "numerical_table",
+      "question": "What is the daily IMPS transfer limit and fee for a FinBase savings account?",
+      "standalone_query": "What is the daily IMPS transfer limit and fee for a FinBase savings account?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "3",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.8406,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7865,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7683,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7613,
+          "content_role": "ops_standard_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.745,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 103.76,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-021",
+      "category": "numerical_table",
+      "question": "What are the minimum/maximum loan amount and permitted tenures under the PL-CORE personal loan slab?",
+      "standalone_query": "What are the minimum/maximum loan amount and permitted tenures under the PL-CORE personal loan slab?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.8316,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7891,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7792,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7718,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7486,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 106.18,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-022",
+      "category": "numerical_table",
+      "question": "What APR range applies to a personal loan applicant with a CIBIL score of 760?",
+      "standalone_query": "What APR range applies to a personal loan applicant with a CIBIL score of 760?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "4.1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.1",
+          "page_number": 2,
+          "relevance_score": 0.74,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7067,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2.3",
+          "page_number": 2,
+          "relevance_score": 0.6791,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6771,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.6697,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 90.73,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-023",
+      "category": "policy_exception",
+      "question": "What happens if I liquidate my Fixed Deposit within 5 days of booking it?",
+      "standalone_query": "What happens if I liquidate my Fixed Deposit within 5 days of booking it?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "2",
+          "page_number": 2,
+          "relevance_score": 0.7595,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.708,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6759,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.6731,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.6656,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 81.48,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-024",
+      "category": "policy_exception",
+      "question": "Can I cancel a UPI payment after it has already been completed?",
+      "standalone_query": "Can I cancel a UPI payment after it has already been completed?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "23"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8201,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7304,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7147,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7144,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7115,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 100.31,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 1.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 1.0
+    },
+    {
+      "id": "EV-025",
+      "category": "policy_exception",
+      "question": "What is the airport lounge access limit on the FinBase Luxe Credit Card?",
+      "standalone_query": "What is the airport lounge access limit on the FinBase Luxe Credit Card?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "1.2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 20,
+          "relevance_score": 0.8494,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 18,
+          "relevance_score": 0.8492,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 17,
+          "relevance_score": 0.8488,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 13,
+          "relevance_score": 0.848,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 15,
+          "relevance_score": 0.8477,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 95.04,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.0,
+      "recall_at_3": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_5": 0.0,
+      "precision_at_5": 0.0
+    },
+    {
+      "id": "EV-026",
+      "category": "policy_exception",
+      "question": "When do ATM cash withdrawals from a savings account start incurring a fee?",
+      "standalone_query": "When do ATM cash withdrawals from a savings account start incurring a fee?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "3",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7395,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.705,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.6984,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6976,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "3.3",
+          "page_number": 2,
+          "relevance_score": 0.687,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 111.4,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.3333,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-027",
+      "category": "policy_exception",
+      "question": "Can I fully foreclose my FinBase personal loan 3 months after disbursal?",
+      "standalone_query": "Can I fully foreclose my FinBase personal loan 3 months after disbursal?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "6.2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8741,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.2",
+          "page_number": 3,
+          "relevance_score": 0.7978,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7764,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7634,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.739,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 105.24,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-028",
+      "category": "policy_exception",
+      "question": "What are my part-prepayment limits and penalty rules on a personal loan?",
+      "standalone_query": "What are my part-prepayment limits and penalty rules on a personal loan?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "6.1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8076,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.1",
+          "page_number": 3,
+          "relevance_score": 0.7876,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7559,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7472,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.7446,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 96.73,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-029",
+      "category": "policy_exception",
+      "question": "What is my liability if I report an unauthorized third-party electronic fraud on Day 5?",
+      "standalone_query": "What is my liability if I report an unauthorized third-party electronic fraud on Day 5?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "5"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7573,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.7302,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6569,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6402,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.6289,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 88.5,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-030",
+      "category": "policy_exception",
+      "question": "Can I use a photocopy or digital scan of my PAN card during Video KYC?",
+      "standalone_query": "Can I use a photocopy or digital scan of my PAN card during Video KYC?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8385,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.7824,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7387,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.6744,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6319,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 98.52,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-031",
+      "category": "multi_section",
+      "question": "Compare the annual fee, waiver threshold, and foreign currency markup across FinBase Neo, Luxe, and Metal credit cards.",
+      "standalone_query": "Compare the annual fee, waiver threshold, and foreign currency markup across FinBase Neo, Luxe, and Metal credit cards.",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "1.1",
+            "1.2",
+            "1.3",
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8318,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8177,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8087,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.3",
+          "page_number": 2,
+          "relevance_score": 0.7912,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.2",
+          "page_number": 2,
+          "relevance_score": 0.7803,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 104.47,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.25,
+      "recall_at_3": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-032",
+      "category": "multi_section",
+      "question": "What are the foreclosure charges before and after 24 months on a personal loan, and does GST apply?",
+      "standalone_query": "What are the foreclosure charges before and after 24 months on a personal loan, and does GST apply?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "6.2"
+          ]
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8445,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8207,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.2",
+          "page_number": 3,
+          "relevance_score": 0.788,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.1",
+          "page_number": 3,
+          "relevance_score": 0.7477,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7335,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 100.72,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.3333,
+      "recall_at_3": 0.5,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-033",
+      "category": "multi_section",
+      "question": "What happens if my personal loan EMI bounces — both fees and penal interest?",
+      "standalone_query": "What happens if my personal loan EMI bounces — both fees and penal interest?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "5.2"
+          ]
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8455,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "5.2",
+          "page_number": 3,
+          "relevance_score": 0.7783,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.2",
+          "page_number": 2,
+          "relevance_score": 0.683,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.6795,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.6791,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 94.02,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 0.5,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-034",
+      "category": "multi_section",
+      "question": "After how long does an account become Inactive vs Dormant, and how do I reactivate it?",
+      "standalone_query": "After how long does an account become Inactive vs Dormant, and how do I reactivate it?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "4"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.8183,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7924,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7499,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6262,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.6184,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 85.46,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-035",
+      "category": "multi_section",
+      "question": "What are the eligibility requirements for salaried vs self-employed personal loan applicants?",
+      "standalone_query": "What are the eligibility requirements for salaried vs self-employed personal loan applicants?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "2.1",
+            "2.2",
+            "2.3"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7921,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2.2",
+          "page_number": 2,
+          "relevance_score": 0.758,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2.1",
+          "page_number": 1,
+          "relevance_score": 0.708,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7013,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6909,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 81.92,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-036",
+      "category": "multi_section",
+      "question": "What is the Minimum KYC account limit and validity, and which OVDs are accepted to upgrade?",
+      "standalone_query": "What is the Minimum KYC account limit and validity, and which OVDs are accepted to upgrade?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_numbers": [
+            "2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7571,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7388,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7338,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_6.pdf",
+          "section_number": "2",
+          "page_number": 2,
+          "relevance_score": 0.7241,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7042,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.53,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 0.5,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-037",
+      "category": "follow_up",
+      "question": "What is the standard daily UPI limit?",
+      "standalone_query": "What is the standard daily UPI limit?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7963,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7815,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7718,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7278,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6779,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 91.3,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-038",
+      "category": "follow_up",
+      "question": "What about the maximum number of transactions?",
+      "standalone_query": "What is the standard daily UPI limit — What about the maximum number of transactions?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_2.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8578,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8085,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8001,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7987,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.7308,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 94.68,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.3333,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-039",
+      "category": "follow_up",
+      "question": "What is the Fixed Deposit interest rate for 3 years to 5 years?",
+      "standalone_query": "What is the Fixed Deposit interest rate for 3 years to 5 years?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7369,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7248,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7196,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7045,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6834,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 96.95,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-040",
+      "category": "follow_up",
+      "question": "And for senior citizens?",
+      "standalone_query": "What is the Fixed Deposit interest rate for 3 years to 5 years — And for senior citizens?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "1"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.7766,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7508,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7393,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 8,
+          "relevance_score": 0.6839,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.6806,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 100.11,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-041",
+      "category": "follow_up",
+      "question": "What is the replacement fee for the FinBase Metal credit card?",
+      "standalone_query": "What is the replacement fee for the FinBase Metal credit card?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.3",
+          "page_number": 2,
+          "relevance_score": 0.8236,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8001,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7787,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7684,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.767,
+          "content_role": "fee_schedule"
+        }
+      ],
+      "retrieval_latency_ms": 92.81,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.3333,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-042",
+      "category": "follow_up",
+      "question": "What about the Neo and Luxe tiers?",
+      "standalone_query": "What is the replacement fee for the FinBase Metal credit card — What about the Neo and Luxe tiers?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.8047,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7971,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7821,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7816,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.774,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 102.47,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.3333,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-043",
+      "category": "ambiguous_conflict",
+      "question": "What is the personal loan cancellation or reversal fee within the cooling period?",
+      "standalone_query": "What is the personal loan cancellation or reversal fee within the cooling period?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.733,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7283,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7251,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7249,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7136,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 94.88,
+      "expected_abstain": false,
+      "expected_ambiguity": true,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.4
+    },
+    {
+      "id": "EV-044",
+      "category": "ambiguous_conflict",
+      "question": "What is the daily contactless tap limit on a FinBase Digital Savings Account debit card?",
+      "standalone_query": "What is the daily contactless tap limit on a FinBase Digital Savings Account debit card?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_numbers": [
+            "4"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.8047,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.764,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "21",
+          "page_number": 8,
+          "relevance_score": 0.7617,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7522,
+          "content_role": "ops_standard_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7469,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 95.07,
+      "expected_abstain": false,
+      "expected_ambiguity": true,
+      "mrr": 0.25,
+      "recall_at_3": 0.0,
+      "precision_at_3": 0.0,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-045",
+      "category": "ambiguous_conflict",
+      "question": "How much is the personal loan e-mandate registration fee?",
+      "standalone_query": "How much is the personal loan e-mandate registration fee?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "4.2"
+          ]
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "21"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7437,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.2",
+          "page_number": 2,
+          "relevance_score": 0.742,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7413,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7389,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "3",
+          "page_number": 2,
+          "relevance_score": 0.6943,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 86.9,
+      "expected_abstain": false,
+      "expected_ambiguity": true,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.6667,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.6
+    },
+    {
+      "id": "EV-046",
+      "category": "ambiguous_conflict",
+      "question": "What is the minimum purchase amount and purity for FinBase Digital Silver?",
+      "standalone_query": "What is the minimum purchase amount and purity for FinBase Digital Silver?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "5"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "5",
+          "page_number": 2,
+          "relevance_score": 0.8432,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8396,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7792,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7791,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "4",
+          "page_number": 2,
+          "relevance_score": 0.7582,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 92.15,
+      "expected_abstain": false,
+      "expected_ambiguity": true,
+      "mrr": 1.0,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-047",
+      "category": "ambiguous_conflict",
+      "question": "Which exact section of the Personal Loan policy defines foreclosure charges?",
+      "standalone_query": "Which exact section of the Personal Loan policy defines foreclosure charges?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_numbers": [
+            "6.2"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6",
+          "page_number": 3,
+          "relevance_score": 0.758,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.2",
+          "page_number": 3,
+          "relevance_score": 0.7531,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7507,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "21",
+          "page_number": 9,
+          "relevance_score": 0.7409,
+          "content_role": "fee_schedule"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.7402,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 91.06,
+      "expected_abstain": false,
+      "expected_ambiguity": true,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-048",
+      "category": "explicit_exclusion",
+      "question": "Does FinBase offer cryptocurrency trading or Bitcoin wallets?",
+      "standalone_query": "Does FinBase offer cryptocurrency trading or Bitcoin wallets?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "22"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8442,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "22",
+          "page_number": 8,
+          "relevance_score": 0.771,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "1.1",
+          "page_number": 1,
+          "relevance_score": 0.7005,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6988,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_3.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.6943,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 92.37,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-049",
+      "category": "explicit_exclusion",
+      "question": "Can I apply for a loan against agricultural farmland on FinBase?",
+      "standalone_query": "Can I apply for a loan against agricultural farmland on FinBase?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "22"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8478,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "22",
+          "page_number": 8,
+          "relevance_score": 0.7542,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7079,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7039,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6884,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 89.41,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-050",
+      "category": "explicit_exclusion",
+      "question": "Can FinBase give me daily intraday stock tips and F&O options calls?",
+      "standalone_query": "Can FinBase give me daily intraday stock tips and F&O options calls?",
+      "expected_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_numbers": [
+            "22"
+          ]
+        }
+      ],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.8352,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "22",
+          "page_number": 8,
+          "relevance_score": 0.7305,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "6",
+          "page_number": 2,
+          "relevance_score": 0.6933,
+          "content_role": "ops_standard_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6908,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "2",
+          "page_number": 1,
+          "relevance_score": 0.6856,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 90.75,
+      "expected_abstain": false,
+      "expected_ambiguity": false,
+      "mrr": 0.5,
+      "recall_at_3": 1.0,
+      "precision_at_3": 0.3333,
+      "recall_at_5": 1.0,
+      "precision_at_5": 0.2
+    },
+    {
+      "id": "EV-051",
+      "category": "out_of_kb",
+      "question": "What is the current interest rate for a FinBase Home Loan or housing mortgage?",
+      "standalone_query": "What is the current interest rate for a FinBase Home Loan or housing mortgage?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "4.1",
+          "page_number": 2,
+          "relevance_score": 0.7503,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.7228,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.7209,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7174,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "6.2",
+          "page_number": 3,
+          "relevance_score": 0.7148,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 87.77,
+      "expected_abstain": true,
+      "expected_ambiguity": false,
+      "abstention_score": 0.0
+    },
+    {
+      "id": "EV-052",
+      "category": "out_of_kb",
+      "question": "How can an NRI open an NRE or NRO account with FinBase?",
+      "standalone_query": "How can an NRI open an NRE or NRO account with FinBase?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.6955,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6693,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_4.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6652,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_2.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6625,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_1.pdf",
+          "section_number": "22",
+          "page_number": 8,
+          "relevance_score": 0.6604,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 95.66,
+      "expected_abstain": true,
+      "expected_ambiguity": false,
+      "abstention_score": 0.0
+    },
+    {
+      "id": "EV-053",
+      "category": "out_of_kb",
+      "question": "Can you check my account balance and tell me if my personal loan approval came through?",
+      "standalone_query": "Can you check my account balance and tell me if my personal loan approval came through?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 11,
+          "relevance_score": 0.691,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6807,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.679,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 9,
+          "relevance_score": 0.6769,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6749,
+          "content_role": "faq_canonical"
+        }
+      ],
+      "retrieval_latency_ms": 99.73,
+      "expected_abstain": true,
+      "expected_ambiguity": false,
+      "abstention_score": 0.0
+    },
+    {
+      "id": "EV-054",
+      "category": "out_of_kb",
+      "question": "What are the eligibility criteria and fees for a FinBase Car Loan or Two-Wheeler Loan?",
+      "standalone_query": "What are the eligibility criteria and fees for a FinBase Car Loan or Two-Wheeler Loan?",
+      "expected_sources": [],
+      "retrieved_sources": [
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2",
+          "page_number": 1,
+          "relevance_score": 0.7164,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.7134,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "2.3",
+          "page_number": 2,
+          "relevance_score": 0.708,
+          "content_role": "core_policy"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "23",
+          "page_number": 10,
+          "relevance_score": 0.6944,
+          "content_role": "faq_canonical"
+        },
+        {
+          "source_filename": "sample_5.pdf",
+          "section_number": "1",
+          "page_number": 1,
+          "relevance_score": 0.6831,
+          "content_role": "core_policy"
+        }
+      ],
+      "retrieval_latency_ms": 108.06,
+      "expected_abstain": true,
+      "expected_ambiguity": false,
+      "abstention_score": 0.0
+    }
+  ],
+  "notes": [
+    "Retrieval-only mode ran offline without an LLM API key. Answer correctness, groundedness, and citation scores require mode='full' with GEMINI_API_KEY or OPENAI_API_KEY."
+  ]
+}

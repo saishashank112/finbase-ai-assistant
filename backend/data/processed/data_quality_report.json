@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-25T14:11:13.203789+00:00",
+  "currency_normalization_summary": {
+    "sample_1.pdf": 179,
+    "sample_2.pdf": 54,
+    "sample_3.pdf": 207,
+    "sample_4.pdf": 357,
+    "sample_5.pdf": 105,
+    "sample_6.pdf": 48
+  },
+  "duplicate_summary": {
+    "total_extracted_units": 853,
+    "canonical_units": 146,
+    "duplicate_units_detected": 707,
+    "duplicate_clusters_count": 71
+  },
+  "anomalies": [
+    {
+      "code": "MISSING_SUBPRODUCT_TERMS",
+      "severity": "medium",
+      "source_filename": "sample_1.pdf",
+      "document_code": "FB-POL-FDW-2026-V3",
+      "section_number": "5",
+      "page_number": 2,
+      "description": "Section 5 heading references '24K Digital Gold and Silver', but the body text contains terms for Digital Gold only (no Silver purity, limits, or delivery rules)."
+    },
+    {
+      "code": "SLA_POLICY_NUANCE",
+      "severity": "medium",
+      "source_filename": "sample_2.pdf",
+      "document_code": "FB-SOP-PAY-2026-V4",
+      "section_number": "2",
+      "page_number": 1,
+      "description": "Section 2 generalizes failed transaction auto-reversal as T+2 business days (compensation beyond T+2). Section 21 SLA Matrix differentiates Regulatory vs FinBase SLAs by channel (e.g., P2P UPI Reg T+1 / comp >T+2; P2M & ATM Reg T+5 / comp >T+5; IMPS T+1)."
+    },
+    {
+      "code": "UNDEFINED_FEE_AMOUNT",
+      "severity": "low",
+      "source_filename": "sample_2.pdf",
+      "document_code": "FB-SOP-PAY-2026-V4",
+      "section_number": "4",
+      "page_number": 2,
+      "description": "Response code U88 references 'standard bounce fee' without specifying an exact amount in sample_2.pdf (note: sample_5.pdf specifies ₹500 + 18% GST for personal loan EMI bounce only)."
+    },
+    {
+      "code": "GST_OMISSION_CONFLICT",
+      "severity": "low",
+      "source_filename": "sample_3.pdf",
+      "document_code": "FB-POL-CC-2026-V5",
+      "section_number": "1.1",
+      "page_number": 1,
+      "description": "Section 1.1 states foreign currency markup percentage without mentioning GST, whereas Section 21 Fee Schedule lists '+ GST'."
+    },
+    {
+      "code": "MALFORMED_CURRENCY_VALUE",
+      "severity": "high",
+      "source_filename": "sample_4.pdf",
+      "document_code": "FB-POL-SAV-2026-V3",
+      "section_number": "4",
+      "page_number": 2,
+      "description": "Source contains ambiguous malformed figure '5,00,0' (missing trailing digit; could be ₹5,000 or ₹50,000). Do not guess."
+    },
+    {
+      "code": "CONFLICTING_FEE_RANGE",
+      "severity": "medium",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "4.2",
+      "page_number": 2,
+      "description": "Section 4.2 lists e-mandate registration fee as ₹150–₹400, whereas Section 21 Master Schedule lists ₹150–₹350."
+    },
+    {
+      "code": "GST_OMISSION_CONFLICT",
+      "severity": "medium",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "6.2",
+      "page_number": 3,
+      "description": "Section 6.2 states 3% / 1.5% foreclosure charges without mentioning GST, while Section 21 and Section 23 FAQs explicitly add '+ 18% GST Extra'."
+    },
+    {
+      "code": "MALFORMED_CURRENCY_VALUE",
+      "severity": "high",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "21",
+      "page_number": 9,
+      "description": "Source contains ambiguous malformed figure '1,00,0' (malformed grouping; could be ₹1,000 or ₹10,000). Do not guess."
+    },
+    {
+      "code": "CONFLICTING_FEE_RANGE",
+      "severity": "medium",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "21",
+      "page_number": 9,
+      "description": "Section 21 lists e-mandate registration fee as ₹150–₹350, whereas Section 4.2 lists ₹150–₹400."
+    },
+    {
+      "code": "WRONG_INTERNAL_CROSS_REF",
+      "severity": "medium",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "23",
+      "page_number": 9,
+      "description": "FAQ cites 'Section 4.2' for foreclosure rules, but in the body text foreclosure rules are located in Section 6.2 (Section 4.2 covers Processing Fees)."
+    },
+    {
+      "code": "CONFLICTING_TENURE_LIST",
+      "severity": "low",
+      "source_filename": "sample_5.pdf",
+      "document_code": "FB-POL-PL-2026-V4",
+      "section_number": "23",
+      "page_number": 11,
+      "description": "FAQ omits 18-month tenure, whereas Section 3 (PL-MICRO slab) permits 12, 18, and 24 months."
+    }
+  ],
+  "missing_toc_sections": {
+    "sample_1.pdf": [
+      "Section 21"
+    ],
+    "sample_2.pdf": [
+      "Section 22"
+    ],
+    "sample_3.pdf": [
+      "Section 22"
+    ],
+    "sample_4.pdf": [
+      "Section 22"
+    ],
+    "sample_6.pdf": [
+      "Section 21",
+      "Section 22"
+    ]
+  }
+}

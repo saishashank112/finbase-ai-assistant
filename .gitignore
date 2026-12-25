@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+backend/.venv/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.egg-info/
+dist/
+build/
+
+# Environment & Secrets
+.env
+backend/.env
+frontend/.env
+frontend/.env.local
+*.pem
+*.key
+
+# Vector Store & Local DB (generated artifacts)
+backend/storage/chroma/*
+!backend/storage/chroma/.gitkeep
+backend/storage/*.db
+backend/storage/*.db-shm
+backend/storage/*.db-wal
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/coverage/
+*.tsbuildinfo
+npm-debug.log*
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Original assessment folder (optional local copy; 6 PDFs live in backend/data/documents/)
+Hiring_Assessments/

@@ -1,0 +1,136 @@
+{
+  "generated_at": "2026-12-25T14:11:13.203789+00:00",
+  "documents": [
+    {
+      "filename": "sample_1.pdf",
+      "document_title": "FinBase Fixed Deposits & Wealth Products Master Guidelines",
+      "document_code": "FB-POL-FDW-2026-V3",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Wealth Management & Treasury Committee",
+      "classification": "Official Customer Product Disclosure & Terms",
+      "page_count": 25,
+      "document_category": "Fixed Deposits & Wealth",
+      "sha256": "24211b095e120204de192fcf4d052944af28ea683a26980dcd1bfdeab6b6d614",
+      "processing_status": "processed",
+      "raw_sections_count": 139,
+      "canonical_chunks_count": 20,
+      "canonical_units_count": 21,
+      "duplicate_chunks_count": 118,
+      "tables_extracted": 16,
+      "missing_toc_sections": [
+        "Section 21"
+      ],
+      "anomaly_count": 1,
+      "currency_glyph_replacements": 179
+    },
+    {
+      "filename": "sample_2.pdf",
+      "document_title": "FinBase Payments, UPI & Refund Settlement SOP",
+      "document_code": "FB-SOP-PAY-2026-V4",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Payments & Settlement Compliance Division",
+      "classification": "Standard Operating Procedure & Customer Dispute Terms",
+      "page_count": 25,
+      "document_category": "Payments & UPI",
+      "sha256": "5c7b04d0a40a8a008b21ae73e0e5377b68385a8720ebd24916cd7424c2529c05",
+      "processing_status": "processed",
+      "raw_sections_count": 140,
+      "canonical_chunks_count": 17,
+      "canonical_units_count": 18,
+      "duplicate_chunks_count": 122,
+      "tables_extracted": 18,
+      "missing_toc_sections": [
+        "Section 22"
+      ],
+      "anomaly_count": 2,
+      "currency_glyph_replacements": 54
+    },
+    {
+      "filename": "sample_3.pdf",
+      "document_title": "FinBase Credit Cards Comprehensive Handbook & Cardholder Agreement",
+      "document_code": "FB-POL-CC-2026-V5",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Cards & Payments Governance Board",
+      "classification": "Official Customer Product Terms & Cardholder Disclosure",
+      "page_count": 26,
+      "document_category": "Credit Cards",
+      "sha256": "2667daba441d92add0a299e3b99df56264875933db0ae615378211ab93af9e2b",
+      "processing_status": "processed",
+      "raw_sections_count": 146,
+      "canonical_chunks_count": 33,
+      "canonical_units_count": 33,
+      "duplicate_chunks_count": 113,
+      "tables_extracted": 18,
+      "missing_toc_sections": [
+        "Section 22"
+      ],
+      "anomaly_count": 1,
+      "currency_glyph_replacements": 207
+    },
+    {
+      "filename": "sample_4.pdf",
+      "document_title": "FinBase Digital Savings Accounts & Banking Operations Manual",
+      "document_code": "FB-POL-SAV-2026-V3",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Retail Banking & Compliance Committee",
+      "classification": "Official Customer Policy & Operating Manual",
+      "page_count": 25,
+      "document_category": "Savings & Banking",
+      "sha256": "4ad45e092ff07035499b8ef8a3e83a39f659e61e1a469c6920a9587a128a08cb",
+      "processing_status": "processed",
+      "raw_sections_count": 141,
+      "canonical_chunks_count": 18,
+      "canonical_units_count": 19,
+      "duplicate_chunks_count": 122,
+      "tables_extracted": 19,
+      "missing_toc_sections": [
+        "Section 22"
+      ],
+      "anomaly_count": 1,
+      "currency_glyph_replacements": 357
+    },
+    {
+      "filename": "sample_5.pdf",
+      "document_title": "FinBase Personal Loans Master Policy & Operational Manual",
+      "document_code": "FB-POL-PL-2026-V4",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Credit & Underwriting Risk Committee",
+      "classification": "Official Customer Policy & Knowledge Base",
+      "page_count": 26,
+      "document_category": "Personal Loans",
+      "sha256": "aad9ebca565916cef8ca21134ac08dd17ddf868acae9fdb10d033e30515f167d",
+      "processing_status": "processed",
+      "raw_sections_count": 149,
+      "canonical_chunks_count": 33,
+      "canonical_units_count": 33,
+      "duplicate_chunks_count": 116,
+      "tables_extracted": 16,
+      "missing_toc_sections": [],
+      "anomaly_count": 6,
+      "currency_glyph_replacements": 105
+    },
+    {
+      "filename": "sample_6.pdf",
+      "document_title": "FinBase KYC Verification, Compliance & Security Master Document",
+      "document_code": "FB-POL-KYC-SEC-2026-V5",
+      "effective_date": "October 1, 2026",
+      "issuing_authority": "FinBase Chief Information Security Officer (CISO) & Legal Compliance",
+      "classification": "Master Regulatory Policy & Security Standards",
+      "page_count": 25,
+      "document_category": "KYC & Security",
+      "sha256": "37b060e471de72c6e4df3b886948b69fa2e2175ef25d7a9136553100d901ab75",
+      "processing_status": "processed",
+      "raw_sections_count": 138,
+      "canonical_chunks_count": 21,
+      "canonical_units_count": 22,
+      "duplicate_chunks_count": 116,
+      "tables_extracted": 14,
+      "missing_toc_sections": [
+        "Section 21",
+        "Section 22"
+      ],
+      "anomaly_count": 0,
+      "currency_glyph_replacements": 48
+    }
+  ]
+}

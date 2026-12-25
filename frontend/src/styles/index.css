@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 font-sans;
+  }
+}
+
+/* Native dialog styling & subtle transitions */
+dialog.citation-dialog {
+  padding: 0;
+  border: 0;
+  margin: 0 0 0 auto;
+  height: 100dvh;
+  max-height: 100dvh;
+  width: min(100vw, 480px);
+  max-width: 100vw;
+  background: transparent;
+}
+
+dialog.citation-dialog::backdrop {
+  background: rgb(15 23 42 / 0.35);
+  backdrop-filter: blur(2px);
+}
+
+/* Clean Markdown answer typography */
+.finbase-prose {
+  @apply text-sm leading-6 text-slate-800;
+}
+
+.finbase-prose p {
+  @apply mb-2.5 last:mb-0;
+}
+
+.finbase-prose ul {
+  @apply list-disc pl-5 mb-2.5 space-y-1;
+}
+
+.finbase-prose ol {
+  @apply list-decimal pl-5 mb-2.5 space-y-1;
+}
+
+.finbase-prose strong {
+  @apply font-semibold text-slate-900;
+}
+
+.finbase-prose table {
+  @apply w-full border-collapse my-3 text-xs rounded-lg overflow-hidden border border-slate-200;
+}
+
+.finbase-prose th {
+  @apply bg-slate-100 text-slate-700 font-semibold text-left px-3 py-2 border-b border-slate-200;
+}
+
+.finbase-prose td {
+  @apply px-3 py-2 border-b border-slate-100 text-slate-700 align-top;
+}
+
+.finbase-prose tr:last-child td {
+  @apply border-b-0;
+}
+
+.finbase-prose code {
+  @apply bg-slate-100 text-slate-800 px-1.5 py-0.5 rounded text-xs font-mono;
+}
+
+/* Responsive scroll wrapper for data tables */
+.table-scroll-region {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Subtle scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

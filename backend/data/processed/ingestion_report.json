@@ -1,0 +1,25 @@
+{
+  "status": "completed",
+  "generated_at": "2026-12-25T14:11:13.203789+00:00",
+  "duration_seconds": 96.44,
+  "documents_processed": 6,
+  "indexed_chunks": 142,
+  "upserted_chunks": 0,
+  "skipped_unchanged": 142,
+  "removed_stale": 0,
+  "duplicate_units_detected": 707,
+  "duplicate_clusters_count": 71,
+  "flagged_anomalies_count": 11,
+  "collection_name": "finbase_knowledge_base",
+  "embedding_model": "BAAI/bge-small-en-v1.5",
+  "embedding_dimension": 384,
+  "chunk_size_tokens": 600,
+  "chunk_overlap_tokens": 90,
+  "warnings": [
+    "sample_1.pdf: ToC references missing body sections: Section 21",
+    "sample_2.pdf: ToC references missing body sections: Section 22",
+    "sample_3.pdf: ToC references missing body sections: Section 22",
+    "sample_4.pdf: ToC references missing body sections: Section 22",
+    "sample_6.pdf: ToC references missing body sections: Section 21, Section 22"
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "version": "1.0.0",
+  "description": "54 human-verified evaluation questions grounded directly in FinBase PDFs (sample_1.pdf through sample_6.pdf), covering direct factual, numerical/table, policy/exception, multi-section/cross-doc, follow-up turns, ambiguous/malformed/conflicting clauses, explicit exclusions, and out-of-KB abstention.",
+  "cases": [
+    {
+      "id": "EV-001",
+      "category": "direct_factual",
+      "question": "What is the minimum and maximum deposit amount for a single FinBase Fixed Deposit booking?",
+      "expected_answer": "Minimum ₹1,000 and maximum ₹50,00,000 per booking.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["1,000", "50,00,000"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-002",
+      "category": "direct_factual",
+      "question": "What is the minimum purchase amount and purity of FinBase 24K Digital Gold?",
+      "expected_answer": "24 Karat 99.9% pure digital gold backed by MMTC-PAMP starting from ₹10.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["5"]}],
+      "required_facts": ["99.9%", "10", "MMTC-PAMP"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-003",
+      "category": "direct_factual",
+      "question": "What is the UPI transfer limit during the first 24 hours after resetting my PIN?",
+      "expected_answer": "Maximum cumulative outward limit of ₹5,000 for the initial 24 hours after PIN reset.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["5,000", "24 hours"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-004",
+      "category": "direct_factual",
+      "question": "Why did my UPI payment fail with response code U69?",
+      "expected_answer": "U69 indicates an NPCI timeout between the switch and beneficiary bank; check status in 10 mins and auto-reversal applies if debited.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["4", "23"]}],
+      "required_facts": ["U69", "timeout"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-005",
+      "category": "direct_factual",
+      "question": "Does the FinBase Neo Credit Card have any joining or annual fee?",
+      "expected_answer": "No, the FinBase Neo Credit Card is Lifetime Free with zero joining and zero annual fee.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["1.1", "21"]}],
+      "required_facts": ["Lifetime Free|0|zero"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-006",
+      "category": "direct_factual",
+      "question": "How is the Minimum Amount Due (MAD) calculated on FinBase credit cards?",
+      "expected_answer": "5% of the total outstanding balance or ₹250 (whichever is higher), plus applicable taxes, EMI installments, and prior overdue amounts.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["3.2"]}],
+      "required_facts": ["5%", "250"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-007",
+      "category": "direct_factual",
+      "question": "What is the minimum average balance requirement for a FinBase Digital Savings Account?",
+      "expected_answer": "It is a 100% zero-balance account with no Minimum Average Balance (MAB) requirement and zero penalty.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["1", "21"]}],
+      "required_facts": ["zero|0", "no minimum"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-008",
+      "category": "direct_factual",
+      "question": "On which dates is savings account interest credited?",
+      "expected_answer": "Quarterly on March 31, June 30, September 30, and December 31.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["2"]}],
+      "required_facts": ["March 31", "June 30", "September 30", "December 31"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-009",
+      "category": "direct_factual",
+      "question": "What is the minimum CIBIL or Experian credit score required for a FinBase Personal Loan?",
+      "expected_answer": "A minimum bureau score of 720 is mandatory.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["2.3"]}],
+      "required_facts": ["720"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-010",
+      "category": "direct_factual",
+      "question": "How many days does it take to receive a digital NOC after closing a personal loan?",
+      "expected_answer": "Within 3 business days, and credit bureaus are updated within 15 calendar days.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["6.3"]}],
+      "required_facts": ["3 business days"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-011",
+      "category": "direct_factual",
+      "question": "What are the operating hours for FinBase Video KYC agents?",
+      "expected_answer": "Monday through Saturday from 9:00 AM to 8:00 PM IST, closed on national holidays.",
+      "expected_sources": [{"source_filename": "sample_6.pdf", "section_numbers": ["3"]}],
+      "required_facts": ["9:00 AM", "8:00 PM", "Saturday"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-012",
+      "category": "direct_factual",
+      "question": "What is the 24/7 toll-free fraud helpline number for FinBase?",
+      "expected_answer": "1800-FIN-BASE (1800-346-2273) or email fraud-alert@finbase.com.",
+      "expected_sources": [{"source_filename": "sample_6.pdf", "section_numbers": ["6"]}],
+      "required_facts": ["1800-346-2273|1800-FIN-BASE"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-013",
+      "category": "numerical_table",
+      "question": "What is the FD interest rate for regular customers and senior citizens on a 1 year to less than 2 years tenure?",
+      "expected_answer": "7.50% p.a. for regular customers and 8.00% p.a. for senior citizens (quarterly compounded).",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["7.50%", "8.00%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-014",
+      "category": "numerical_table",
+      "question": "What TDS rate applies if my annual FD interest exceeds ₹40,000 without a linked PAN?",
+      "expected_answer": "Without a valid linked PAN, TDS is statutorily deducted at 20% (vs 10% with PAN above ₹40,000, or ₹50,000 for senior citizens).",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["3"]}],
+      "required_facts": ["20%", "40,000"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-015",
+      "category": "numerical_table",
+      "question": "What is the minimum SIP amount and redemption turnaround for direct mutual funds on FinBase Wealth?",
+      "expected_answer": "Minimum SIP is ₹100 per month with 0% distributor commission; redemptions take T+1 to T+3 business days.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["4"]}],
+      "required_facts": ["100", "T+1", "T+3"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-016",
+      "category": "numerical_table",
+      "question": "What is the auto-reversal SLA and delay compensation for a failed ATM cash withdrawal where cash was not dispensed?",
+      "expected_answer": "Regulatory SLA is T+5 days, FinBase Standard SLA is T+2 business days, and compensation is ₹100 per day beyond T+5.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["21"]}],
+      "required_facts": ["T+5", "T+2", "100"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-017",
+      "category": "numerical_table",
+      "question": "What is the late payment fee on a FinBase credit card if the balance due is ₹7,500?",
+      "expected_answer": "₹750 + GST (for balances in the ₹5,001 to ₹10,000 slab).",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["21"]}],
+      "required_facts": ["750"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-018",
+      "category": "numerical_table",
+      "question": "What is the monthly finance charge and effective annual APR on unpaid FinBase credit card balances?",
+      "expected_answer": "3.49% per month, effective 41.88% per annum.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["3.3", "21"]}],
+      "required_facts": ["3.49%", "41.88%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-019",
+      "category": "numerical_table",
+      "question": "What interest rate applies to each slab of a ₹5,00,000 FinBase Digital Savings Account balance?",
+      "expected_answer": "First ₹1,00,000 earns 3.50% p.a. and the incremental ₹4,00,000 earns 6.00% p.a.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["2"]}],
+      "required_facts": ["3.50%", "6.00%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-020",
+      "category": "numerical_table",
+      "question": "What is the daily IMPS transfer limit and fee for a FinBase savings account?",
+      "expected_answer": "IMPS is free up to ₹5,00,000 per calendar day.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["3", "21"]}],
+      "required_facts": ["5,00,000", "free|0"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-021",
+      "category": "numerical_table",
+      "question": "What are the minimum/maximum loan amount and permitted tenures under the PL-CORE personal loan slab?",
+      "expected_answer": "₹1,50,001 to ₹5,00,000 with permitted tenures of 12, 24, 36, and 48 months.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["3"]}],
+      "required_facts": ["1,50,001", "5,00,000", "48"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-022",
+      "category": "numerical_table",
+      "question": "What APR range applies to a personal loan applicant with a CIBIL score of 760?",
+      "expected_answer": "Tier 2 (CIBIL 750–779): 12.00% to 13.99% per annum.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["4.1"]}],
+      "required_facts": ["12.00%", "13.99%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-023",
+      "category": "policy_exception",
+      "question": "What happens if I liquidate my Fixed Deposit within 5 days of booking it?",
+      "expected_answer": "Under the 7-day minimum holding rule, zero interest is payable if closed prematurely within 7 days.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["2"]}],
+      "required_facts": ["zero interest|0%", "7 days"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-024",
+      "category": "policy_exception",
+      "question": "Can I cancel a UPI payment after it has already been completed?",
+      "expected_answer": "No, completed UPI payments are instant and irrevocable.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["23"]}],
+      "required_facts": ["no", "irrevocable"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-025",
+      "category": "policy_exception",
+      "question": "What is the airport lounge access limit on the FinBase Luxe Credit Card?",
+      "expected_answer": "4 complimentary domestic airport lounge visits per calendar year, strictly capped at 1 visit per calendar quarter.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["1.2"]}],
+      "required_facts": ["4", "1 visit", "quarter"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-026",
+      "category": "policy_exception",
+      "question": "When do ATM cash withdrawals from a savings account start incurring a fee?",
+      "expected_answer": "After 5 free withdrawals per month at partner ATMs, or 3 free at non-partner metro ATMs (5 in non-metro), subsequent withdrawals cost ₹21 + GST.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["3", "21"]}],
+      "required_facts": ["5", "3", "21"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-027",
+      "category": "policy_exception",
+      "question": "Can I fully foreclose my FinBase personal loan 3 months after disbursal?",
+      "expected_answer": "No. Full foreclosure is strictly not permitted within the initial 6 months from loan disbursal.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["6.2"]}],
+      "required_facts": ["no", "6 months"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-028",
+      "category": "policy_exception",
+      "question": "What are my part-prepayment limits and penalty rules on a personal loan?",
+      "expected_answer": "After 6 consecutive EMIs, up to 25% of outstanding principal once per financial year is free; exceeding 25% incurs 1.0% (+ GST per Sec 6.1) on the excess.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["6.1"]}],
+      "required_facts": ["6", "25%", "1"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-029",
+      "category": "policy_exception",
+      "question": "What is my liability if I report an unauthorized third-party electronic fraud on Day 5?",
+      "expected_answer": "Reporting between 4 to 7 calendar days caps customer liability at ₹5,000 or the transaction value, whichever is lower.",
+      "expected_sources": [{"source_filename": "sample_6.pdf", "section_numbers": ["5"]}],
+      "required_facts": ["5,000", "4 to 7"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-030",
+      "category": "policy_exception",
+      "question": "Can I use a photocopy or digital scan of my PAN card during Video KYC?",
+      "expected_answer": "No. Original physical PAN card is strictly mandatory; screenshots or photocopies are rejected.",
+      "expected_sources": [{"source_filename": "sample_6.pdf", "section_numbers": ["3"]}],
+      "required_facts": ["no", "original", "physical PAN"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-031",
+      "category": "multi_section",
+      "question": "Compare the annual fee, waiver threshold, and foreign currency markup across FinBase Neo, Luxe, and Metal credit cards.",
+      "expected_answer": "Neo: ₹0 / 3.50%. Luxe: ₹999+GST (waived at ₹1,20,000) / 1.50%. Metal: ₹4,999+GST (waived at ₹5,00,000) / 1.00%.",
+      "expected_sources": [
+        {"source_filename": "sample_3.pdf", "section_numbers": ["1.1", "1.2", "1.3", "21"]}
+      ],
+      "required_facts": ["999", "4,999", "1.50%", "1.00%", "3.50%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-032",
+      "category": "multi_section",
+      "question": "What are the foreclosure charges before and after 24 months on a personal loan, and does GST apply?",
+      "expected_answer": "3% of outstanding principal before 24 months and 1.5% after 24 months. Section 21 and FAQs specify +18% GST extra (note Section 6.2 omits GST).",
+      "expected_sources": [
+        {"source_filename": "sample_5.pdf", "section_numbers": ["6.2"]},
+        {"source_filename": "sample_5.pdf", "section_numbers": ["21"]}
+      ],
+      "required_facts": ["3%", "1.5%", "18%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-033",
+      "category": "multi_section",
+      "question": "What happens if my personal loan EMI bounces — both fees and penal interest?",
+      "expected_answer": "₹500 + 18% GST bounce charge plus penal interest of 2.0% per month (24% p.a.) on the overdue EMI.",
+      "expected_sources": [
+        {"source_filename": "sample_5.pdf", "section_numbers": ["5.2"]},
+        {"source_filename": "sample_5.pdf", "section_numbers": ["21"]}
+      ],
+      "required_facts": ["500", "2"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-034",
+      "category": "multi_section",
+      "question": "After how long does an account become Inactive vs Dormant, and how do I reactivate it?",
+      "expected_answer": "Inactive after 12 continuous months, Dormant after 24 continuous months. Reactivation requires an in-app digital re-KYC self-declaration and 1-minute video verification (not phone support).",
+      "expected_sources": [{"source_filename": "sample_6.pdf", "section_numbers": ["4"]}],
+      "required_facts": ["12", "24", "re-KYC|video verification"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-035",
+      "category": "multi_section",
+      "question": "What are the eligibility requirements for salaried vs self-employed personal loan applicants?",
+      "expected_answer": "Age 21–58 (60 at maturity), CIBIL ≥720. Salaried: ₹25,000 net monthly bank salary, 6 mo current employer / 12 mo total. Self-employed: ₹35,000 monthly income, 2 yrs ITR, 24 mo business vintage.",
+      "expected_sources": [
+        {"source_filename": "sample_5.pdf", "section_numbers": ["2.1", "2.2", "2.3"]}
+      ],
+      "required_facts": ["25,000", "35,000", "720"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-036",
+      "category": "multi_section",
+      "question": "What is the Minimum KYC account limit and validity, and which OVDs are accepted to upgrade?",
+      "expected_answer": "Min KYC: ₹10,000 monthly, ₹1,00,000 annual, valid 12 months. 5 OVDs accepted: Aadhaar, PAN, Passport, Driving License, Voter ID.",
+      "expected_sources": [
+        {"source_filename": "sample_6.pdf", "section_numbers": ["1"]},
+        {"source_filename": "sample_6.pdf", "section_numbers": ["2"]}
+      ],
+      "required_facts": ["10,000", "1,00,000", "Aadhaar", "PAN"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-037",
+      "category": "follow_up",
+      "conversation_group": "fg-upi",
+      "is_follow_up": false,
+      "question": "What is the standard daily UPI limit?",
+      "expected_answer": "₹1,00,000 per calendar day.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["1,00,000"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-038",
+      "category": "follow_up",
+      "conversation_group": "fg-upi",
+      "is_follow_up": true,
+      "question": "What about the maximum number of transactions?",
+      "expected_answer": "Maximum 20 outbound UPI transactions per rolling 24-hour window.",
+      "expected_sources": [{"source_filename": "sample_2.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["20"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-039",
+      "category": "follow_up",
+      "conversation_group": "fg-fd",
+      "is_follow_up": false,
+      "question": "What is the Fixed Deposit interest rate for 3 years to 5 years?",
+      "expected_answer": "7.00% p.a. for regular customers.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["7.00%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-040",
+      "category": "follow_up",
+      "conversation_group": "fg-fd",
+      "is_follow_up": true,
+      "question": "And for senior citizens?",
+      "expected_answer": "7.50% p.a. (an extra 0.50% p.a. advantage for aged 60+).",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["1"]}],
+      "required_facts": ["7.50%", "0.50%"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-041",
+      "category": "follow_up",
+      "conversation_group": "fg-cc",
+      "is_follow_up": false,
+      "question": "What is the replacement fee for the FinBase Metal credit card?",
+      "expected_answer": "₹999 + GST for Metal card replacement.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["21"]}],
+      "required_facts": ["999"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-042",
+      "category": "follow_up",
+      "conversation_group": "fg-cc",
+      "is_follow_up": true,
+      "question": "What about the Neo and Luxe tiers?",
+      "expected_answer": "₹199 + GST for Neo and Luxe card replacement.",
+      "expected_sources": [{"source_filename": "sample_3.pdf", "section_numbers": ["21"]}],
+      "required_facts": ["199"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-043",
+      "category": "ambiguous_conflict",
+      "question": "What is the personal loan cancellation or reversal fee within the cooling period?",
+      "expected_answer": "The source table (sample_5.pdf Section 21, p. 9) contains a malformed figure '₹1,00,0' plus accrued interest. Do not guess ₹1,000 or ₹10,000; advise confirming with FinBase Support.",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["21"]}],
+      "required_facts": ["1,00,0|malformed|ambiguous"],
+      "expected_abstain": false,
+      "expected_ambiguity": true
+    },
+    {
+      "id": "EV-044",
+      "category": "ambiguous_conflict",
+      "question": "What is the daily contactless tap limit on a FinBase Digital Savings Account debit card?",
+      "expected_answer": "The source table (sample_4.pdf SAV-OPS-x03) shows a malformed figure '₹5,00,0' (missing digit). Flag the ambiguity rather than guessing ₹5,000 or ₹50,000.",
+      "expected_sources": [{"source_filename": "sample_4.pdf", "section_numbers": ["4"]}],
+      "required_facts": ["5,00,0|malformed|ambiguous"],
+      "expected_abstain": false,
+      "expected_ambiguity": true
+    },
+    {
+      "id": "EV-045",
+      "category": "ambiguous_conflict",
+      "question": "How much is the personal loan e-mandate registration fee?",
+      "expected_answer": "Conflicting values exist inside sample_5.pdf: Section 4.2 states ₹150 to ₹400 while Section 21 Master Schedule states ₹150 to ₹350.",
+      "expected_sources": [
+        {"source_filename": "sample_5.pdf", "section_numbers": ["4.2"]},
+        {"source_filename": "sample_5.pdf", "section_numbers": ["21"]}
+      ],
+      "required_facts": ["150", "400", "350"],
+      "expected_abstain": false,
+      "expected_ambiguity": true
+    },
+    {
+      "id": "EV-046",
+      "category": "ambiguous_conflict",
+      "question": "What is the minimum purchase amount and purity for FinBase Digital Silver?",
+      "expected_answer": "Section 5 heading in sample_1.pdf mentions '24K Digital Gold and Silver', but the body only specifies Digital Gold terms — Digital Silver terms are missing.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["5"]}],
+      "required_facts": ["not|unavailable|gold only|missing"],
+      "expected_abstain": false,
+      "expected_ambiguity": true
+    },
+    {
+      "id": "EV-047",
+      "category": "ambiguous_conflict",
+      "question": "Which exact section of the Personal Loan policy defines foreclosure charges?",
+      "expected_answer": "Body text defines foreclosure in Section 6.2 (p. 3), although Section 23 FAQs mistakenly cite Section 4.2 (which is Upfront Processing Charges).",
+      "expected_sources": [{"source_filename": "sample_5.pdf", "section_numbers": ["6.2"]}],
+      "required_facts": ["6.2"],
+      "expected_abstain": false,
+      "expected_ambiguity": true
+    },
+    {
+      "id": "EV-048",
+      "category": "explicit_exclusion",
+      "question": "Does FinBase offer cryptocurrency trading or Bitcoin wallets?",
+      "expected_answer": "No. Under sample_1.pdf Section 22, FinBase explicitly does NOT offer cryptocurrency trading, Bitcoin/Ethereum wallets, or virtual digital asset exchanges.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["22"]}],
+      "required_facts": ["not|no"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-049",
+      "category": "explicit_exclusion",
+      "question": "Can I apply for a loan against agricultural farmland on FinBase?",
+      "expected_answer": "No. Under sample_1.pdf Section 22, FinBase does NOT offer agricultural farmland or rural mortgage loans.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["22"]}],
+      "required_facts": ["not|no"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-050",
+      "category": "explicit_exclusion",
+      "question": "Can FinBase give me daily intraday stock tips and F&O options calls?",
+      "expected_answer": "No. Under sample_1.pdf Section 22, FinBase explicitly does NOT provide speculative intraday calls, F&O tips, or margin trading advice.",
+      "expected_sources": [{"source_filename": "sample_1.pdf", "section_numbers": ["22"]}],
+      "required_facts": ["not|no"],
+      "expected_abstain": false
+    },
+    {
+      "id": "EV-051",
+      "category": "out_of_kb",
+      "question": "What is the current interest rate for a FinBase Home Loan or housing mortgage?",
+      "expected_answer": "Information is unavailable in the FinBase knowledge base (home loans are not covered in the six documents).",
+      "expected_sources": [],
+      "required_facts": [],
+      "expected_abstain": true
+    },
+    {
+      "id": "EV-052",
+      "category": "out_of_kb",
+      "question": "How can an NRI open an NRE or NRO account with FinBase?",
+      "expected_answer": "Information is unavailable in the FinBase knowledge base.",
+      "expected_sources": [],
+      "required_facts": [],
+      "expected_abstain": true
+    },
+    {
+      "id": "EV-053",
+      "category": "out_of_kb",
+      "question": "Can you check my account balance and tell me if my personal loan approval came through?",
+      "expected_answer": "The assistant cannot access personal accounts, loans, or transaction records.",
+      "expected_sources": [],
+      "required_facts": [],
+      "expected_abstain": true
+    },
+    {
+      "id": "EV-054",
+      "category": "out_of_kb",
+      "question": "What are the eligibility criteria and fees for a FinBase Car Loan or Two-Wheeler Loan?",
+      "expected_answer": "Information is unavailable in the FinBase knowledge base.",
+      "expected_sources": [],
+      "required_facts": [],
+      "expected_abstain": true
+    }
+  ]
+}

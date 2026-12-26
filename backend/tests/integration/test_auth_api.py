@@ -180,12 +180,18 @@ def test_cross_origin_prod_cors_cookies_expiry_and_bearer_priority(tmp_path: Pat
         assert dash_ok.status_code == 200
         assert dash_ok.json()["user"]["email"] == "prod@finbase.test"
 
-        # Invalid Bearer token fails with 401
-        dash_bad = client.get(
+        # Invalid Bearer token fails with 401 on /auth/me (while dashboard falls back to guest)
+        bad_me = client.get(
+            "/api/v1/auth/me",
+            headers={"Authorization": "Bearer totally-invalid-token"},
+        )
+        assert bad_me.status_code == 401
+        dash_fallback = client.get(
             "/api/v1/dashboard/summary",
             headers={"Authorization": "Bearer totally-invalid-token"},
         )
-        assert dash_bad.status_code == 401
+        assert dash_fallback.status_code == 200
+        assert dash_fallback.json()["user"]["user_id"] == "guest"
 
         # Expired session fails with 401 and is cleaned up
         from app.core.auth import hash_session_token

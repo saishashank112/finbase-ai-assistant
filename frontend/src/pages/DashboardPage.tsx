@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { ApiError, clearAccessToken } from "../services/apiClient";
 import { apiService } from "../services/apiService";
 import type { DashboardSummaryResponse, DocumentRecord } from "../types/api";
 import {
@@ -23,7 +24,7 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = useCallback(async (isRetry = false) => {
     setLoading(true);
     setError(null);
     try {
@@ -35,6 +36,11 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
       setDocuments(docs);
       onNotificationsChange?.(sum.notifications);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401 && !isRetry) {
+        clearAccessToken();
+        await load(true);
+        return;
+      }
       setError(err instanceof Error ? err.message : "Failed to load dashboard data.");
     } finally {
       setLoading(false);
@@ -49,7 +55,7 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
   if (error || !summary) {
     return (
       <div className="p-6 max-w-4xl mx-auto">
-        <ErrorBanner message={error || "Dashboard data unavailable."} onRetry={load} />
+        <ErrorBanner message={error || "Dashboard data unavailable."} onRetry={() => load()} />
       </div>
     );
   }

@@ -9,7 +9,7 @@ from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel, Field
 
 from app.api.dependencies.services import ServiceContainer, get_container
-from app.api.routes.auth import extract_auth_token
+from app.api.routes.auth import _clear_session_cookie, extract_auth_token
 from app.core.auth import hash_session_token
 from app.core.exceptions import AuthorizationError, ResourceNotFoundError
 
@@ -26,16 +26,18 @@ def get_optional_user(
 
 
 def get_active_or_guest_user(
+    response: Response,
     token: str | None = Depends(extract_auth_token),
     container: ServiceContainer = Depends(get_container),
 ) -> dict[str, Any]:
-    """Allow direct guest access when no credential is sent; reject invalid tokens with 401."""
-    if not token:
-        return container.store.ensure_guest_user()
-    user = container.store.get_user_by_session_hash(hash_session_token(token))
-    if user is None:
-        raise AuthorizationError("Session expired or invalid.", error_code="INVALID_SESSION")
-    return user
+    """Return active user if valid; clear stale cookie and fall back to guest workspace otherwise."""
+    if token:
+        user = container.store.get_user_by_session_hash(hash_session_token(token))
+        if user is not None:
+            return user
+        # Clear any stale HttpOnly cookie (e.g., after container restart) so users aren't stuck on 401.
+        _clear_session_cookie(response, is_prod=(container.settings.app_env == "production"))
+    return container.store.ensure_guest_user()
 
 
 def require_user(

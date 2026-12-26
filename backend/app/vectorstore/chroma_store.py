@@ -91,6 +91,7 @@ class ChromaVectorStore:
         self.chunk_strategy_version = chunk_strategy_version
         self.chunk_size_tokens = chunk_size_tokens
         self.chunk_overlap_tokens = chunk_overlap_tokens
+        self._collection = None
 
         try:
             self._client = chromadb.PersistentClient(
@@ -113,6 +114,8 @@ class ChromaVectorStore:
         return meta
 
     def get_collection(self, *, allow_mismatch: bool = False):
+        if self._collection is not None and not allow_mismatch:
+            return self._collection
         try:
             col = self._client.get_or_create_collection(
                 name=self.collection_name,
@@ -140,6 +143,7 @@ class ChromaVectorStore:
                     f"Chroma collection dimension mismatch: stored={existing_dim}, "
                     f"configured={self.embedding_dimension}. Re-index with --force-reindex."
                 )
+        self._collection = col
         return col
 
     def get_collection_metadata(self) -> dict[str, Any]:
@@ -156,13 +160,34 @@ class ChromaVectorStore:
         except Exception:
             return 0
 
+    def upsert_batch(
+        self,
+        chunks: list[dict[str, Any]],
+        embeddings: list[list[float]],
+        *,
+        collection=None,
+    ) -> int:
+        """Upsert a pre-filtered batch without running global stale-ID pruning."""
+        if not chunks:
+            return 0
+        if len(chunks) != len(embeddings):
+            raise ValueError("chunks and embeddings must have identical lengths.")
+        col = collection if collection is not None else self.get_collection()
+        col.upsert(
+            ids=[ch["chunk_id"] for ch in chunks],
+            documents=[ch["embedding_text"] for ch in chunks],
+            embeddings=embeddings,
+            metadatas=[_encode_meta(ch) for ch in chunks],
+        )
+        return len(chunks)
+
     def upsert_chunks(
         self,
         chunks: list[dict[str, Any]],
         embeddings: list[list[float]],
         *,
         force_reindex: bool = False,
-        batch_size: int = 100,
+        batch_size: int = 32,
     ) -> dict[str, int]:
         if len(chunks) != len(embeddings):
             raise ValueError("chunks and embeddings must have identical lengths.")
@@ -170,6 +195,7 @@ class ChromaVectorStore:
         if force_reindex:
             try:
                 self._client.delete_collection(name=self.collection_name)
+                self._collection = None
                 logger.info("Deleted existing collection '%s' for forced re-index.", self.collection_name)
             except Exception:
                 pass
@@ -253,15 +279,22 @@ class ChromaVectorStore:
             col = self._client.get_collection(name=self.collection_name)
         except Exception:
             return []
-        if col.count() == 0:
+        total = int(col.count())
+        if total == 0:
             return []
-        data = col.get(include=["documents", "metadatas"])
+        # Page reads in modest batches so Chroma does not materialize oversized payloads at once.
         out: list[dict[str, Any]] = []
-        for cid, doc, meta in zip(
-            data.get("ids", []), data.get("documents", []), data.get("metadatas", []), strict=False
-        ):
-            hit = _decode_hit(cid, doc, meta or {}, 1.0)
-            hit["dense_score"] = 0.0
-            hit["relevance_score"] = 0.0
-            out.append(hit)
+        batch_size = 64
+        for offset in range(0, total, batch_size):
+            data = col.get(include=["documents", "metadatas"], limit=batch_size, offset=offset)
+            for cid, doc, meta in zip(
+                data.get("ids", []),
+                data.get("documents", []),
+                data.get("metadatas", []),
+                strict=False,
+            ):
+                hit = _decode_hit(cid, doc, meta or {}, 1.0)
+                hit["dense_score"] = 0.0
+                hit["relevance_score"] = 0.0
+                out.append(hit)
         return out

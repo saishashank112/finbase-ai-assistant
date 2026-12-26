@@ -9,6 +9,7 @@ from typing import Any
 
 from app.core.config import Settings
 from app.core.logging import get_logger
+from app.core.memory import log_memory, release_unused_memory
 from app.embeddings.service import EmbeddingService
 from app.ingestion.chunkers.structure_chunker import chunk_units
 from app.ingestion.cleaners.text_cleaner import cluster_duplicates, detect_unit_anomalies
@@ -144,6 +145,9 @@ def run_document_processing(settings: Settings) -> dict[str, Any]:
                 "currency_glyph_replacements": parsed.currency_replacements,
             }
         )
+        # Release per-document parsed buffers before moving to the next PDF.
+        del parsed, doc_anomalies, deduped_units, clusters, doc_chunks
+        release_unused_memory()
 
     canonical_chunks = chunk_units(
         all_units,
@@ -235,9 +239,46 @@ def run_full_ingestion(
         chunk_overlap_tokens=settings.chunk_overlap_tokens,
     )
 
-    # Generate embeddings & upsert idempotently
-    embeddings = emb.embed_documents([ch["embedding_text"] for ch in chunks])
-    upsert_stats = store.upsert_chunks(chunks, embeddings, force_reindex=force_reindex)
+    # Embed & upsert in small batches so all chunk vectors are never buffered together.
+    log_memory("ingestion_before_embedding")
+    if force_reindex:
+        store.upsert_chunks([], [], force_reindex=True)
+    batch_sz = max(1, min(int(settings.embedding_batch_size), 16))
+    upserted_total = 0
+    skipped_total = 0
+    removed_stale_total = 0
+
+    col = store.get_collection(allow_mismatch=force_reindex)
+    existing_hashes: dict[str, str] = {}
+    if col.count() > 0:
+        existing = col.get(include=["metadatas"])
+        for cid, meta in zip(existing.get("ids", []), existing.get("metadatas", []), strict=False):
+            existing_hashes[cid] = (meta or {}).get("content_hash", "")
+    incoming_ids = {ch["chunk_id"] for ch in chunks}
+    stale_ids = [cid for cid in existing_hashes if cid not in incoming_ids]
+    if stale_ids:
+        col.delete(ids=stale_ids)
+        removed_stale_total = len(stale_ids)
+
+    changed_chunks = [
+        ch for ch in chunks if existing_hashes.get(ch["chunk_id"]) != ch.get("content_hash")
+    ]
+    skipped_total = len(chunks) - len(changed_chunks)
+
+    for start in range(0, len(changed_chunks), batch_sz):
+        batch_chunks = changed_chunks[start : start + batch_sz]
+        batch_vectors = emb.embed_documents([ch["embedding_text"] for ch in batch_chunks])
+        upserted_total += store.upsert_batch(batch_chunks, batch_vectors, collection=col)
+        del batch_chunks, batch_vectors
+        release_unused_memory()
+
+    upsert_stats = {
+        "upserted": upserted_total,
+        "skipped_unchanged": skipped_total,
+        "removed_stale": removed_stale_total,
+        "total_in_collection": int(store.count()),
+    }
+    log_memory("ingestion_after_embedding")
 
     duration = round(time.perf_counter() - started, 2)
     report = {

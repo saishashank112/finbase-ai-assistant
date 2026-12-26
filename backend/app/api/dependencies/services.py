@@ -1,23 +1,28 @@
-"""FastAPI dependency container managing shared RAG services cleanly."""
+"""FastAPI dependency container managing shared, lazy-loaded RAG services."""
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+import threading
+from dataclasses import dataclass, field
+from typing import TYPE_CHECKING
 
 from fastapi import Header, Request
 
 from app.core.config import Settings, get_settings
 from app.core.logging import get_logger
+from app.core.memory import apply_low_memory_env_defaults, log_memory
 from app.core.security import verify_admin_api_key
 from app.db.sqlite_store import SQLiteStore
 from app.embeddings.service import EmbeddingService
-from app.evaluation.evaluator import RAGEvaluator
 from app.rag.generators.factory import create_llm_provider
 from app.rag.pipeline import RAGPipeline
 from app.retrieval.bm25_index import BM25Index
 from app.retrieval.reranker import CrossEncoderReranker
 from app.retrieval.service import RetrievalService
 from app.vectorstore.chroma_store import ChromaVectorStore
+
+if TYPE_CHECKING:
+    from app.evaluation.evaluator import RAGEvaluator
 
 logger = get_logger(__name__)
 
@@ -31,10 +36,28 @@ class ServiceContainer:
     bm25_index: BM25Index
     retrieval_service: RetrievalService
     rag_pipeline: RAGPipeline
-    evaluator: RAGEvaluator
+    _evaluator: RAGEvaluator | None = field(default=None, repr=False)
+    _eval_lock: threading.Lock = field(default_factory=threading.Lock, repr=False)
+
+    @property
+    def evaluator(self) -> RAGEvaluator:
+        """Lazily import and construct RAGEvaluator only when evaluation endpoints are invoked."""
+        if self._evaluator is None:
+            with self._eval_lock:
+                if self._evaluator is None:
+                    from app.evaluation.evaluator import RAGEvaluator
+
+                    self._evaluator = RAGEvaluator(
+                        settings=self.settings,
+                        retrieval_service=self.retrieval_service,
+                        rag_pipeline=self.rag_pipeline,
+                        store=self.store,
+                    )
+        return self._evaluator
 
 
 def build_service_container(settings: Settings | None = None) -> ServiceContainer:
+    apply_low_memory_env_defaults()
     cfg = settings or get_settings()
     store = SQLiteStore(cfg.sqlite_path)
     embedding_service = EmbeddingService(
@@ -49,10 +72,8 @@ def build_service_container(settings: Settings | None = None) -> ServiceContaine
         chunk_size_tokens=cfg.chunk_size_tokens,
         chunk_overlap_tokens=cfg.chunk_overlap_tokens,
     )
+    # Build BM25 lazily on first lexical/hybrid query instead of loading all chunks during boot.
     bm25_index = BM25Index()
-    existing_chunks = vector_store.get_all_chunks()
-    if existing_chunks:
-        bm25_index.build(existing_chunks)
 
     reranker = CrossEncoderReranker(cfg.reranker_model) if cfg.use_reranker else None
     retrieval_service = RetrievalService(
@@ -85,12 +106,7 @@ def build_service_container(settings: Settings | None = None) -> ServiceContaine
         store=store,
         llm_provider=llm_provider,
     )
-    evaluator = RAGEvaluator(
-        settings=cfg,
-        retrieval_service=retrieval_service,
-        rag_pipeline=rag_pipeline,
-        store=store,
-    )
+    log_memory("container_ready")
     return ServiceContainer(
         settings=cfg,
         store=store,
@@ -99,7 +115,6 @@ def build_service_container(settings: Settings | None = None) -> ServiceContaine
         bm25_index=bm25_index,
         retrieval_service=retrieval_service,
         rag_pipeline=rag_pipeline,
-        evaluator=evaluator,
     )
 
 

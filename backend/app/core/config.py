@@ -53,7 +53,7 @@ class Settings(BaseSettings):
 
     # Embeddings
     embedding_model: str = "BAAI/bge-small-en-v1.5"
-    embedding_batch_size: int = Field(default=32, ge=1, le=256)
+    embedding_batch_size: int = Field(default=16, ge=1, le=256)
 
     # Chunking
     chunk_strategy_version: str = "structure-v1"

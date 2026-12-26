@@ -7,6 +7,7 @@ import threading
 from typing import Any
 
 from app.core.logging import get_logger
+from app.core.memory import apply_low_memory_env_defaults, log_memory
 
 logger = get_logger(__name__)
 
@@ -16,22 +17,29 @@ def _sigmoid(x: float) -> float:
 
 
 class CrossEncoderReranker:
-    """Lazy-loading Cross-Encoder reranker for precision boosting."""
+    """Lazy-loading, CPU-only Cross-Encoder reranker (disabled by default)."""
 
     def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"):
         self.model_name = model_name
         self._model = None
-        self._lock = threading.Lock()
+        self._torch = None
+        self._load_lock = threading.Lock()
+        self._infer_lock = threading.Lock()
 
     def _load(self):
         if self._model is not None:
             return self._model
-        with self._lock:
+        with self._load_lock:
             if self._model is None:
+                apply_low_memory_env_defaults()
+                import torch
                 from sentence_transformers import CrossEncoder
 
-                logger.info("Loading reranker model: %s", self.model_name)
-                self._model = CrossEncoder(self.model_name)
+                torch.set_num_threads(1)
+                logger.info("Loading reranker model on CPU: %s", self.model_name)
+                self._model = CrossEncoder(self.model_name, device="cpu")
+                self._torch = torch
+                log_memory(f"after_reranker_load:{self.model_name}")
         return self._model
 
     def rerank(
@@ -40,8 +48,10 @@ class CrossEncoderReranker:
         if not candidates:
             return []
         model = self._load()
+        assert self._torch is not None
         pairs = [(query, c.get("embedding_text") or c.get("text", "")) for c in candidates]
-        raw_scores = model.predict(pairs)
+        with self._infer_lock, self._torch.inference_mode():
+            raw_scores = model.predict(pairs, batch_size=8, show_progress_bar=False)
 
         reranked: list[dict[str, Any]] = []
         for cand, score in zip(candidates, raw_scores, strict=False):

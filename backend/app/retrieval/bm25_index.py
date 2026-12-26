@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+import threading
 from typing import Any
 
 from rank_bm25 import BM25Okapi
@@ -31,16 +32,23 @@ class BM25Index:
     def __init__(self, chunks: list[dict[str, Any]] | None = None):
         self._chunks: list[dict[str, Any]] = []
         self._bm25: BM25Okapi | None = None
+        self._lock = threading.Lock()
         if chunks:
             self.build(chunks)
 
     def build(self, chunks: list[dict[str, Any]]) -> None:
-        self._chunks = list(chunks)
-        corpus = [
-            tokenize_fintech(ch.get("embedding_text") or ch.get("text", ""))
-            for ch in self._chunks
-        ]
-        self._bm25 = BM25Okapi(corpus) if corpus else None
+        with self._lock:
+            corpus: list[list[str]] = []
+            slim_chunks: list[dict[str, Any]] = []
+            for ch in chunks:
+                source_text = ch.get("embedding_text") or ch.get("text", "")
+                corpus.append(tokenize_fintech(source_text))
+                # Drop duplicate embedding_text copy after tokenizing to halve in-memory text.
+                slim = dict(ch)
+                slim.pop("embedding_text", None)
+                slim_chunks.append(slim)
+            self._chunks = slim_chunks
+            self._bm25 = BM25Okapi(corpus) if corpus else None
 
     @property
     def is_ready(self) -> bool:

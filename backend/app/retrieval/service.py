@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import threading
 import time
 from typing import Any
 
@@ -50,11 +51,13 @@ class RetrievalService:
         self.rrf_k = rrf_k
         self.min_relevance_score = min_relevance_score
         self.use_reranker = use_reranker
+        self._bm25_lock = threading.Lock()
 
     def refresh_bm25(self) -> int:
-        chunks = self.vector_store.get_all_chunks()
-        self.bm25_index.build(chunks)
-        return len(chunks)
+        with self._bm25_lock:
+            chunks = self.vector_store.get_all_chunks()
+            self.bm25_index.build(chunks)
+            return len(chunks)
 
     def _fuse_rrf(
         self, dense_hits: list[dict[str, Any]], bm25_hits: list[dict[str, Any]]

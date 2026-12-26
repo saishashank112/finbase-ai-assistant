@@ -9,7 +9,6 @@ from fastapi.responses import FileResponse
 
 from app.api.dependencies.services import ServiceContainer, get_container, require_admin
 from app.core.exceptions import ResourceNotFoundError
-from app.ingestion.pipeline import run_full_ingestion
 from app.schemas.knowledge_base import (
     DocumentRecord,
     IngestionRunResponse,
@@ -112,6 +111,9 @@ def trigger_ingestion(
     force_reindex: bool = False,
     container: ServiceContainer = Depends(get_container),
 ) -> IngestionRunResponse:
+    # Lazily import PDF parsing libraries so ordinary web workers avoid their startup RSS.
+    from app.ingestion.pipeline import run_full_ingestion
+
     report = run_full_ingestion(
         container.settings,
         embedding_service=container.embedding_service,

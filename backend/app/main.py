@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import time
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request, status
@@ -16,23 +17,29 @@ from app.api.routes import auth, chat, dashboard, evaluation, health, knowledge_
 from app.core.config import Settings, get_settings
 from app.core.exceptions import register_exception_handlers
 from app.core.logging import configure_logging, get_logger
-from app.ingestion.pipeline import run_full_ingestion
+from app.core.memory import apply_low_memory_env_defaults, get_memory_snapshot_mb, log_memory
 
 logger = get_logger(__name__)
 
 
 def create_app(settings: Settings | None = None) -> FastAPI:
+    apply_low_memory_env_defaults()
     cfg = settings or get_settings()
     configure_logging(cfg.log_level)
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
+        log_memory("lifespan_start")
         container = build_service_container(cfg)
         app.state.container = container
 
         if cfg.auto_ingest_if_empty and container.vector_store.count() == 0:
-            logger.info("AUTO_INGEST_IF_EMPTY enabled and vector store is empty; running ingestion...")
+            logger.info(
+                "AUTO_INGEST_IF_EMPTY enabled and vector store is empty; running lazy ingestion..."
+            )
             try:
+                from app.ingestion.pipeline import run_full_ingestion
+
                 run_full_ingestion(
                     cfg,
                     embedding_service=container.embedding_service,
@@ -42,13 +49,15 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             except Exception as exc:
                 logger.warning("Startup auto-ingestion failed: %s", exc)
 
+        snap = log_memory("api_ready")
         logger.info(
-            "FinBase API started (env=%s, chunks=%d, llm=%s:%s, configured=%s)",
+            "FinBase API started (env=%s, chunks=%d, llm=%s:%s, configured=%s, rss=%.1fMB)",
             cfg.app_env,
             container.vector_store.count(),
             cfg.llm_provider,
             cfg.active_llm_model,
             cfg.is_llm_configured,
+            snap["rss_mb"],
         )
         yield
 
@@ -65,7 +74,10 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     )
 
     # Rate limiter
-    limiter = Limiter(key_func=get_remote_address, default_limits=[f"{cfg.rate_limit_per_minute}/minute"])
+    limiter = Limiter(
+        key_func=get_remote_address,
+        default_limits=[f"{cfg.rate_limit_per_minute}/minute"],
+    )
     app.state.limiter = limiter
 
     @app.exception_handler(RateLimitExceeded)
@@ -80,9 +92,9 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             },
         )
 
-    # Request body size guard & security headers
+    # Request body size guard, security headers & safe RSS/latency logging (no query strings/PII)
     @app.middleware("http")
-    async def security_and_size_middleware(request: Request, call_next):
+    async def security_and_perf_middleware(request: Request, call_next):
         content_length = request.headers.get("content-length")
         if content_length and content_length.isdigit():
             if int(content_length) > cfg.max_request_body_bytes:
@@ -95,7 +107,21 @@ def create_app(settings: Settings | None = None) -> FastAPI:
                         }
                     },
                 )
+        started = time.perf_counter()
         response = await call_next(request)
+        duration_ms = (time.perf_counter() - started) * 1000.0
+        path = request.url.path
+        if path.startswith("/api/v1/chat") or path.startswith("/api/v1/admin") or path.startswith("/api/v1/evaluation/run"):
+            snap = get_memory_snapshot_mb()
+            logger.info(
+                "REQ %s %s -> %d (%.1fms, rss=%.1fMB, peak=%.1fMB)",
+                request.method,
+                path,
+                response.status_code,
+                duration_ms,
+                snap["rss_mb"],
+                snap["peak_mb"],
+            )
         response.headers["X-Content-Type-Options"] = "nosniff"
         response.headers["X-Frame-Options"] = "DENY"
         response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"

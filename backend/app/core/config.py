@@ -118,7 +118,12 @@ class Settings(BaseSettings):
 
     @property
     def cors_origin_list(self) -> list[str]:
-        origins = [item.strip() for item in self.cors_origins.split(",") if item.strip()]
+        origins: list[str] = []
+        for item in self.cors_origins.split(","):
+            cleaned = item.strip().rstrip("/")
+            if not cleaned or cleaned == "*":
+                continue
+            origins.append(cleaned)
         return origins or ["http://localhost:5173"]
 
     @property
@@ -141,6 +146,10 @@ class Settings(BaseSettings):
             warnings.append(
                 f"LLM provider '{self.llm_provider}' is selected but {env_var} is not configured. "
                 "Chat generation requires a valid API key in backend/.env."
+            )
+        if "*" in [item.strip() for item in self.cors_origins.split(",")]:
+            warnings.append(
+                "CORS_ORIGINS cannot contain '*' when allow_credentials=True; wildcard was ignored."
             )
         if not self.admin_api_key or self.admin_api_key == "change-me-to-a-strong-random-secret":
             if self.app_env == "production":

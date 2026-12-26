@@ -1,4 +1,9 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
+import {
+  clearAccessToken,
+  setAccessToken,
+  setUnauthorizedHandler,
+} from "../services/apiClient";
 import { apiService } from "../services/apiService";
 import type { UserProfile } from "../types/api";
 
@@ -33,6 +38,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const profile = await apiService.getMe();
       setUser(profile);
     } catch {
+      clearAccessToken();
       setUser(null);
     } finally {
       setLoading(false);
@@ -40,7 +46,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   useEffect(() => {
+    setUnauthorizedHandler(() => {
+      setUser(null);
+    });
     refreshSession();
+    return () => {
+      setUnauthorizedHandler(null);
+    };
   }, [refreshSession]);
 
   const signup = async (payload: {
@@ -51,6 +63,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     terms_accepted: boolean;
   }) => {
     const res = await apiService.signup(payload);
+    setAccessToken(res.access_token);
     setUser(res.user);
     return res.user;
   };
@@ -61,6 +74,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     remember_me: boolean;
   }) => {
     const res = await apiService.signin(payload);
+    setAccessToken(res.access_token);
     setUser(res.user);
     return res.user;
   };
@@ -68,7 +82,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const signout = async () => {
     try {
       await apiService.signout();
+    } catch {
+      // Clear local session even if backend session already expired or is unreachable
     } finally {
+      clearAccessToken();
       setUser(null);
     }
   };

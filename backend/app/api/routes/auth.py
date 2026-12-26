@@ -27,13 +27,26 @@ router = APIRouter(prefix="/auth", tags=["Authentication"])
 SESSION_COOKIE_NAME = "finbase_session"
 
 
-def _extract_token(
+def extract_auth_token(
     authorization: str | None = Header(default=None),
     cookie_token: str | None = Cookie(default=None, alias=SESSION_COOKIE_NAME),
 ) -> str | None:
+    """Extract session token prioritizing Authorization Bearer over optional HttpOnly cookie."""
     if authorization and authorization.lower().startswith("bearer "):
-        return authorization[7:].strip() or None
+        token = authorization[7:].strip()
+        if token:
+            return token
     return cookie_token or None
+
+
+def _cookie_params(is_prod: bool) -> dict[str, object]:
+    """Cross-site HTTPS uses SameSite=None; Secure; local HTTP uses SameSite=Lax."""
+    return {
+        "httponly": True,
+        "samesite": "none" if is_prod else "lax",
+        "secure": is_prod,
+        "path": "/",
+    }
 
 
 def _set_session_cookie(response: Response, token: str, *, remember_me: bool, is_prod: bool) -> None:
@@ -42,11 +55,12 @@ def _set_session_cookie(response: Response, token: str, *, remember_me: bool, is
         key=SESSION_COOKIE_NAME,
         value=token,
         max_age=max_age,
-        httponly=True,
-        samesite="lax",
-        secure=is_prod,
-        path="/",
+        **_cookie_params(is_prod),
     )
+
+
+def _clear_session_cookie(response: Response, *, is_prod: bool) -> None:
+    response.delete_cookie(key=SESSION_COOKIE_NAME, **_cookie_params(is_prod))
 
 
 @router.post("/signup", response_model=AuthResponse, status_code=status.HTTP_201_CREATED)
@@ -132,7 +146,7 @@ def signin(
 
 @router.get("/me", response_model=UserProfile)
 def get_me(
-    token: str | None = Depends(_extract_token),
+    token: str | None = Depends(extract_auth_token),
     container: ServiceContainer = Depends(get_container),
 ) -> UserProfile:
     if not token:
@@ -146,12 +160,12 @@ def get_me(
 @router.post("/signout", status_code=status.HTTP_204_NO_CONTENT)
 def signout(
     response: Response,
-    token: str | None = Depends(_extract_token),
+    token: str | None = Depends(extract_auth_token),
     container: ServiceContainer = Depends(get_container),
 ) -> Response:
     if token:
         container.store.delete_session(hash_session_token(token))
-    response.delete_cookie(key=SESSION_COOKIE_NAME, path="/")
+    _clear_session_cookie(response, is_prod=(container.settings.app_env == "production"))
     response.status_code = status.HTTP_204_NO_CONTENT
     return response
 

@@ -5,11 +5,11 @@ from __future__ import annotations
 import json
 from typing import Any
 
-from fastapi import APIRouter, Cookie, Depends, Header, Response, status
+from fastapi import APIRouter, Depends, Response, status
 from pydantic import BaseModel, Field
 
 from app.api.dependencies.services import ServiceContainer, get_container
-from app.api.routes.auth import SESSION_COOKIE_NAME
+from app.api.routes.auth import extract_auth_token
 from app.core.auth import hash_session_token
 from app.core.exceptions import AuthorizationError, ResourceNotFoundError
 
@@ -17,15 +17,9 @@ router = APIRouter(tags=["Dashboard"])
 
 
 def get_optional_user(
-    authorization: str | None = Header(default=None),
-    cookie_token: str | None = Cookie(default=None, alias=SESSION_COOKIE_NAME),
+    token: str | None = Depends(extract_auth_token),
     container: ServiceContainer = Depends(get_container),
 ) -> dict[str, Any] | None:
-    token = None
-    if authorization and authorization.lower().startswith("bearer "):
-        token = authorization[7:].strip() or None
-    elif cookie_token:
-        token = cookie_token
     if not token:
         return None
     return container.store.get_user_by_session_hash(hash_session_token(token))

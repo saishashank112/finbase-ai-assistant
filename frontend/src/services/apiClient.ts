@@ -1,6 +1,96 @@
 const rawBase = (import.meta.env.VITE_API_BASE_URL as string | undefined) || "";
 export const API_BASE_URL = rawBase.replace(/\/+$/, "");
 
+const SESSION_TOKEN_KEY = "finbase_access_token";
+
+// In-memory bearer token is the primary source of truth; sessionStorage keeps
+// the opaque random session token across refreshes within the same browser tab
+// (never stores passwords or PII, and clears on tab close, signout, or 401).
+let memoryAccessToken: string | null = null;
+let unauthorizedHandler: (() => void) | null = null;
+
+function readStoredToken(): string | null {
+  try {
+    return typeof window !== "undefined" ? window.sessionStorage.getItem(SESSION_TOKEN_KEY) : null;
+  } catch {
+    return null;
+  }
+}
+
+export function getAccessToken(): string | null {
+  if (memoryAccessToken) return memoryAccessToken;
+  const stored = readStoredToken();
+  if (stored) {
+    memoryAccessToken = stored;
+    return stored;
+  }
+  return null;
+}
+
+export function setAccessToken(token: string | null): void {
+  memoryAccessToken = token;
+  try {
+    if (typeof window === "undefined") return;
+    if (token) {
+      window.sessionStorage.setItem(SESSION_TOKEN_KEY, token);
+    } else {
+      window.sessionStorage.removeItem(SESSION_TOKEN_KEY);
+    }
+  } catch {
+    // ignore storage errors (e.g., restricted privacy mode)
+  }
+}
+
+export function clearAccessToken(): void {
+  setAccessToken(null);
+}
+
+export function setUnauthorizedHandler(handler: (() => void) | null): void {
+  unauthorizedHandler = handler;
+}
+
+function isTrustedApiPath(path: string): boolean {
+  if (path.startsWith("/") && !path.startsWith("//")) {
+    return true;
+  }
+  if (!API_BASE_URL) {
+    return false;
+  }
+  try {
+    return new URL(path).origin === new URL(API_BASE_URL).origin;
+  } catch {
+    return false;
+  }
+}
+
+function buildAuthHeaders(path: string, extra?: HeadersInit): Record<string, string> {
+  const headers: Record<string, string> = {};
+  if (extra) {
+    new Headers(extra).forEach((value, key) => {
+      headers[key] = value;
+    });
+  }
+  const token = getAccessToken();
+  if (token && isTrustedApiPath(path) && !("authorization" in Object.fromEntries(Object.entries(headers).map(([k, v]) => [k.toLowerCase(), v])))) {
+    headers["Authorization"] = `Bearer ${token}`;
+  }
+  return headers;
+}
+
+function isAuthCredentialEndpoint(path: string): boolean {
+  return (
+    path.startsWith("/api/v1/auth/signin") ||
+    path.startsWith("/api/v1/auth/signup") ||
+    path.startsWith("/api/v1/auth/forgot-password")
+  );
+}
+
+function handleUnauthorized(path: string): void {
+  if (isAuthCredentialEndpoint(path)) return;
+  clearAccessToken();
+  unauthorizedHandler?.();
+}
+
 export class ApiError extends Error {
   code: string;
   status: number;
@@ -14,14 +104,16 @@ export class ApiError extends Error {
 }
 
 export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> {
-  const url = `${API_BASE_URL}${path}`;
+  const url = path.startsWith("http://") || path.startsWith("https://") ? path : `${API_BASE_URL}${path}`;
+  const headers = buildAuthHeaders(path, {
+    "Content-Type": "application/json",
+    ...(init?.headers || {}),
+  });
+
   const response = await fetch(url, {
     credentials: "include",
     ...init,
-    headers: {
-      "Content-Type": "application/json",
-      ...(init?.headers || {}),
-    },
+    headers,
   });
 
   if (!response.ok) {
@@ -33,10 +125,16 @@ export async function apiFetch<T>(path: string, init?: RequestInit): Promise<T> 
         message = payload.error.message;
         code = payload.error.code || code;
       } else if (payload?.detail) {
-        message = typeof payload.detail === "string" ? payload.detail : JSON.stringify(payload.detail);
+        message =
+          typeof payload.detail === "string"
+            ? payload.detail
+            : JSON.stringify(payload.detail);
       }
     } catch {
       // ignore non-JSON error bodies
+    }
+    if (response.status === 401) {
+      handleUnauthorized(path);
     }
     throw new ApiError(message, response.status, code);
   }
@@ -73,10 +171,15 @@ export async function streamChatEvents(
   },
   signal?: AbortSignal,
 ): Promise<void> {
-  const response = await fetch(`${API_BASE_URL}/api/v1/chat/stream`, {
+  const path = "/api/v1/chat/stream";
+  const headers = buildAuthHeaders(path, {
+    "Content-Type": "application/json",
+  });
+
+  const response = await fetch(`${API_BASE_URL}${path}`, {
     method: "POST",
     credentials: "include",
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: JSON.stringify(body),
     signal,
   });
@@ -88,6 +191,9 @@ export async function streamChatEvents(
       msg = data?.error?.message || msg;
     } catch {
       // noop
+    }
+    if (response.status === 401) {
+      handleUnauthorized(path);
     }
     throw new ApiError(msg, response.status);
   }

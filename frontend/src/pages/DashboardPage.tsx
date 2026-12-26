@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { ApiError } from "../services/apiClient";
 import { apiService } from "../services/apiService";
 import type { DashboardSummaryResponse, DocumentRecord } from "../types/api";
 import {
@@ -17,13 +18,13 @@ interface DashboardPageProps {
 }
 
 export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
-  const { user } = useAuth();
+  const { user, loading: authLoading, isAuthenticated } = useAuth();
   const [summary, setSummary] = useState<DashboardSummaryResponse | null>(null);
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  const load = async () => {
+  const load = useCallback(async () => {
     setLoading(true);
     setError(null);
     try {
@@ -35,18 +36,24 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
       setDocuments(docs);
       onNotificationsChange?.(sum.notifications);
     } catch (err) {
+      if (err instanceof ApiError && err.status === 401) {
+        // apiClient already cleared the invalid token and notified AuthContext;
+        // ProtectedRoute will redirect cleanly to /signin.
+        setSummary(null);
+        return;
+      }
       setError(err instanceof Error ? err.message : "Failed to load dashboard data.");
     } finally {
       setLoading(false);
     }
-  };
+  }, [onNotificationsChange]);
 
   useEffect(() => {
+    if (authLoading || !isAuthenticated) return;
     load();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [authLoading, isAuthenticated, load]);
 
-  if (loading) return <Spinner label="Loading your FinBase dashboard..." />;
+  if (authLoading || loading) return <Spinner label="Loading your FinBase dashboard..." />;
   if (error || !summary) {
     return (
       <div className="p-6 max-w-4xl mx-auto">

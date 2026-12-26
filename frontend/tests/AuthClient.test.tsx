@@ -102,6 +102,7 @@ describe("AuthContext session persistence & DashboardPage Retry", () => {
   });
 
   it("stores access_token on signin, persists in sessionStorage, and clears on signout", async () => {
+    setAccessToken("stale-token");
     vi.spyOn(apiService, "getMe").mockRejectedValueOnce(new Error("Unauthenticated"));
     vi.spyOn(apiService, "signin").mockResolvedValue({
       user: {

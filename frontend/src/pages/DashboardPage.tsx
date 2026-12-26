@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useState } from "react";
-import { ApiError } from "../services/apiClient";
 import { apiService } from "../services/apiService";
 import type { DashboardSummaryResponse, DocumentRecord } from "../types/api";
 import {
@@ -18,7 +17,7 @@ interface DashboardPageProps {
 }
 
 export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
-  const { user, loading: authLoading, isAuthenticated } = useAuth();
+  const { user } = useAuth();
   const [summary, setSummary] = useState<DashboardSummaryResponse | null>(null);
   const [documents, setDocuments] = useState<DocumentRecord[]>([]);
   const [loading, setLoading] = useState(true);
@@ -36,12 +35,6 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
       setDocuments(docs);
       onNotificationsChange?.(sum.notifications);
     } catch (err) {
-      if (err instanceof ApiError && err.status === 401) {
-        // apiClient already cleared the invalid token and notified AuthContext;
-        // ProtectedRoute will redirect cleanly to /signin.
-        setSummary(null);
-        return;
-      }
       setError(err instanceof Error ? err.message : "Failed to load dashboard data.");
     } finally {
       setLoading(false);
@@ -49,11 +42,10 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
   }, [onNotificationsChange]);
 
   useEffect(() => {
-    if (authLoading || !isAuthenticated) return;
     load();
-  }, [authLoading, isAuthenticated, load]);
+  }, [load]);
 
-  if (authLoading || loading) return <Spinner label="Loading your FinBase dashboard..." />;
+  if (loading) return <Spinner label="Loading your FinBase dashboard..." />;
   if (error || !summary) {
     return (
       <div className="p-6 max-w-4xl mx-auto">
@@ -66,7 +58,7 @@ export function DashboardPage({ onNotificationsChange }: DashboardPageProps) {
     <div className="h-full overflow-y-auto px-4 py-6 lg:px-7">
       <div className="mx-auto max-w-[1220px] space-y-6">
         <WelcomeSection
-          userName={summary.user.full_name || user?.full_name || "Customer"}
+          userName={user?.full_name || summary.user.full_name || "Guest"}
           activity={summary.activity}
         />
         <ServiceCategoryGrid />

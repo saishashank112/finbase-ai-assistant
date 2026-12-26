@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import {
   clearAccessToken,
+  getAccessToken,
   setAccessToken,
   setUnauthorizedHandler,
 } from "../services/apiClient";
@@ -34,6 +35,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   const refreshSession = useCallback(async () => {
+    // Avoid an unnecessary 401 request for direct guest visitors with no session token.
+    if (!getAccessToken()) {
+      setUser(null);
+      setLoading(false);
+      return;
+    }
     try {
       const profile = await apiService.getMe();
       setUser(profile);

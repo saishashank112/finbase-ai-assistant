@@ -101,11 +101,16 @@ export function WelcomeSection({
     },
   ];
 
+  const heading =
+    !userName || userName.toLowerCase() === "guest"
+      ? "Welcome to FinBase"
+      : `Welcome, ${userName}`;
+
   return (
     <div className="flex flex-col gap-5 xl:flex-row xl:items-center xl:justify-between">
       <div>
         <h1 className="text-2xl font-bold tracking-tight text-[#0B1D3A] sm:text-[28px]">
-          Welcome, {userName}
+          {heading}
         </h1>
         <p className="mt-1 text-sm text-slate-600">
           Get instant, policy-based answers to your FinBase queries.

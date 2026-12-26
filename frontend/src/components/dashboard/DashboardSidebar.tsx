@@ -1,12 +1,12 @@
-import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import {
+  ArrowLeft,
   ArrowRight,
   BookOpen,
   FileText,
   Home,
   LayoutGrid,
   Layers,
-  LogOut,
   MessageSquare,
   MessageSquareText,
   Settings,
@@ -14,7 +14,6 @@ import {
   X,
 } from "lucide-react";
 import { FinBaseLogo } from "../common/FinBaseLogo";
-import { useAuth } from "../../contexts/AuthContext";
 
 const PRIMARY_ITEMS = [
   { to: "/dashboard", label: "Dashboard", icon: Home },
@@ -30,15 +29,7 @@ interface DashboardSidebarProps {
 }
 
 export function DashboardSidebar({ onCloseMobile }: DashboardSidebarProps) {
-  const { isAuthenticated, signout } = useAuth();
-  const navigate = useNavigate();
   const location = useLocation();
-
-  const handleLogout = async () => {
-    onCloseMobile?.();
-    await signout();
-    navigate("/", { replace: true });
-  };
 
   return (
     <div className="relative flex h-full w-full flex-col bg-white border-r border-slate-200/80 overflow-hidden">
@@ -105,25 +96,14 @@ export function DashboardSidebar({ onCloseMobile }: DashboardSidebarProps) {
           <span>Settings</span>
         </NavLink>
 
-        {isAuthenticated ? (
-          <button
-            type="button"
-            onClick={handleLogout}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#0B1D3A]/85 hover:bg-rose-50 hover:text-rose-700 transition-colors"
-          >
-            <LogOut className="h-[18px] w-[18px] shrink-0 text-slate-600" />
-            <span>Logout</span>
-          </button>
-        ) : (
-          <Link
-            to="/signin"
-            onClick={onCloseMobile}
-            className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#0A52CC] hover:bg-blue-50 transition-colors"
-          >
-            <LogOut className="h-[18px] w-[18px] shrink-0" />
-            <span>Sign In</span>
-          </Link>
-        )}
+        <Link
+          to="/"
+          onClick={onCloseMobile}
+          className="flex w-full items-center gap-3 rounded-xl px-3.5 py-2.5 text-[14px] font-medium text-[#0B1D3A]/85 hover:bg-slate-50 hover:text-[#0A52CC] transition-colors"
+        >
+          <ArrowLeft className="h-[18px] w-[18px] shrink-0 text-slate-600" />
+          <span>Back to Home</span>
+        </Link>
       </nav>
 
       {/* Contextual Knowledge Base helper card on Ask / KB pages (matching Screenshots 2 & 3) */}

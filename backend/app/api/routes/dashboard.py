@@ -25,6 +25,19 @@ def get_optional_user(
     return container.store.get_user_by_session_hash(hash_session_token(token))
 
 
+def get_active_or_guest_user(
+    token: str | None = Depends(extract_auth_token),
+    container: ServiceContainer = Depends(get_container),
+) -> dict[str, Any]:
+    """Allow direct guest access when no credential is sent; reject invalid tokens with 401."""
+    if not token:
+        return container.store.ensure_guest_user()
+    user = container.store.get_user_by_session_hash(hash_session_token(token))
+    if user is None:
+        raise AuthorizationError("Session expired or invalid.", error_code="INVALID_SESSION")
+    return user
+
+
 def require_user(
     user: dict[str, Any] | None = Depends(get_optional_user),
 ) -> dict[str, Any]:
@@ -43,7 +56,7 @@ class SaveAnswerRequest(BaseModel):
 
 @router.get("/dashboard/summary")
 def get_dashboard_summary(
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(get_active_or_guest_user),
     container: ServiceContainer = Depends(get_container),
 ) -> dict[str, Any]:
     activity = container.store.get_user_activity_summary(user["user_id"])
@@ -89,7 +102,7 @@ def get_dashboard_summary(
 
 @router.get("/saved-answers")
 def list_saved_answers(
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(get_active_or_guest_user),
     container: ServiceContainer = Depends(get_container),
 ) -> list[dict[str, Any]]:
     return container.store.list_saved_answers(user["user_id"])
@@ -98,7 +111,7 @@ def list_saved_answers(
 @router.post("/saved-answers", status_code=status.HTTP_201_CREATED)
 def create_saved_answer(
     payload: SaveAnswerRequest,
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(get_active_or_guest_user),
     container: ServiceContainer = Depends(get_container),
 ) -> dict[str, Any]:
     return container.store.save_answer(
@@ -114,7 +127,7 @@ def create_saved_answer(
 @router.delete("/saved-answers/{saved_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_saved_answer(
     saved_id: str,
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(get_active_or_guest_user),
     container: ServiceContainer = Depends(get_container),
 ) -> Response:
     deleted = container.store.delete_saved_answer(saved_id=saved_id, user_id=user["user_id"])
@@ -125,7 +138,7 @@ def delete_saved_answer(
 
 @router.get("/feedback")
 def list_my_feedback(
-    user: dict[str, Any] = Depends(require_user),
+    user: dict[str, Any] = Depends(get_active_or_guest_user),
     container: ServiceContainer = Depends(get_container),
 ) -> list[dict[str, Any]]:
     return container.store.list_feedback(user["user_id"])

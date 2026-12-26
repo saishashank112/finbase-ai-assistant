@@ -1,11 +1,8 @@
 import { useEffect, useState } from "react";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { AuthProvider } from "./contexts/AuthContext";
-import { ProtectedRoute, PublicOnlyRoute } from "./routes/RouteGuards";
 import { AppShell } from "./components/layout/AppShell";
 import { LandingPage } from "./pages/LandingPage";
-import { SignupPage } from "./pages/SignupPage";
-import { SigninPage } from "./pages/SigninPage";
 import { DashboardPage } from "./pages/DashboardPage";
 import { ChatPage } from "./pages/ChatPage";
 import { ConversationsPage } from "./pages/ConversationsPage";
@@ -53,95 +50,71 @@ export function AppContent() {
 
   return (
     <Routes>
-      {/* Public marketing & authentication routes */}
+      {/* Public landing page */}
       <Route path="/" element={<LandingPage />} />
-      <Route
-        path="/signup"
-        element={
-          <PublicOnlyRoute>
-            <SignupPage />
-          </PublicOnlyRoute>
-        }
-      />
-      <Route
-        path="/signin"
-        element={
-          <PublicOnlyRoute>
-            <SigninPage />
-          </PublicOnlyRoute>
-        }
-      />
 
-      {/* Protected customer workspace */}
+      {/* Direct access: legacy auth routes route straight to dashboard */}
+      <Route path="/signin" element={<Navigate to="/dashboard" replace />} />
+      <Route path="/signup" element={<Navigate to="/dashboard" replace />} />
+
+      {/* Direct customer workspace (no sign-in required) */}
       <Route
         path="/dashboard"
         element={
-          <ProtectedRoute>
-            <AppShell notifications={notifications}>
-              <DashboardPage onNotificationsChange={setNotifications} />
-            </AppShell>
-          </ProtectedRoute>
+          <AppShell notifications={notifications}>
+            <DashboardPage onNotificationsChange={setNotifications} />
+          </AppShell>
         }
       />
       <Route
         path="/ask"
         element={
-          <ProtectedRoute>
-            <AppShell notifications={notifications}>
-              <ChatPage
-                conversationId={activeConversationId}
-                messages={messages}
-                onMessagesChange={setMessages}
-                onConversationCreated={setActiveConversationId}
-                onNewConversation={handleNewConversation}
-                onSelectConversation={handleSelectConversation}
-                health={health}
-                retrievalStrategy={retrievalStrategy}
-                categoryFilter={categoryFilter}
-                onCategoryFilterChange={setCategoryFilter}
-              />
-            </AppShell>
-          </ProtectedRoute>
+          <AppShell notifications={notifications}>
+            <ChatPage
+              conversationId={activeConversationId}
+              messages={messages}
+              onMessagesChange={setMessages}
+              onConversationCreated={setActiveConversationId}
+              onNewConversation={handleNewConversation}
+              onSelectConversation={handleSelectConversation}
+              health={health}
+              retrievalStrategy={retrievalStrategy}
+              categoryFilter={categoryFilter}
+              onCategoryFilterChange={setCategoryFilter}
+            />
+          </AppShell>
         }
       />
       <Route
         path="/conversations"
         element={
-          <ProtectedRoute>
-            <AppShell notifications={notifications}>
-              <ConversationsPage onDeletedConversation={handleDeletedConversation} />
-            </AppShell>
-          </ProtectedRoute>
+          <AppShell notifications={notifications}>
+            <ConversationsPage onDeletedConversation={handleDeletedConversation} />
+          </AppShell>
         }
       />
       <Route
         path="/feedback"
         element={
-          <ProtectedRoute>
-            <AppShell notifications={notifications}>
-              <FeedbackPage />
-            </AppShell>
-          </ProtectedRoute>
+          <AppShell notifications={notifications}>
+            <FeedbackPage />
+          </AppShell>
         }
       />
       <Route
         path="/settings"
         element={
-          <ProtectedRoute>
-            <AppShell notifications={notifications}>
-              <SettingsPage
-                health={health}
-                retrievalStrategy={retrievalStrategy}
-                onRetrievalStrategyChange={setRetrievalStrategy}
-                categoryFilter={categoryFilter}
-                onCategoryFilterChange={setCategoryFilter}
-              />
-            </AppShell>
-          </ProtectedRoute>
+          <AppShell notifications={notifications}>
+            <SettingsPage
+              health={health}
+              retrievalStrategy={retrievalStrategy}
+              onRetrievalStrategyChange={setRetrievalStrategy}
+              categoryFilter={categoryFilter}
+              onCategoryFilterChange={setCategoryFilter}
+            />
+          </AppShell>
         }
       />
-
-      {/* Publicly browseable reference & audit pages */}
       <Route
         path="/knowledge-base"
         element={

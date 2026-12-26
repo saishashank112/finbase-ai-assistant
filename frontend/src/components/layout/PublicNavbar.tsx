@@ -2,7 +2,6 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Menu, Search, X } from "lucide-react";
 import { FinBaseLogo } from "../common/FinBaseLogo";
-import { useAuth } from "../../contexts/AuthContext";
 
 interface PublicNavbarProps {
   variant?: "landing" | "signup" | "signin";
@@ -21,7 +20,6 @@ const NAV_LINKS = [
 
 export function PublicNavbar({ variant = "landing", onSearchClick }: PublicNavbarProps) {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const { isAuthenticated } = useAuth();
   const location = useLocation();
 
   if (variant === "signin") {
@@ -86,36 +84,12 @@ export function PublicNavbar({ variant = "landing", onSearchClick }: PublicNavba
             </button>
           )}
 
-          {variant === "signup" ? (
-            <>
-              <Link
-                to="/signin"
-                className="rounded-lg border border-[#D4DFEE] bg-white px-4 py-2 text-sm font-semibold text-[#0B3C91] hover:bg-[#F0F6FF] transition-colors"
-              >
-                Sign In
-              </Link>
-              <Link
-                to="/signup"
-                className="rounded-lg bg-[#0A52CC] px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-[#083F9E] transition-colors"
-              >
-                Get Started
-              </Link>
-            </>
-          ) : isAuthenticated ? (
-            <Link
-              to="/dashboard"
-              className="rounded-lg bg-[#0A3075] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#08245A] transition-colors"
-            >
-              Open Dashboard
-            </Link>
-          ) : (
-            <Link
-              to="/signin"
-              className="rounded-lg bg-[#0A3075] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#08245A] transition-colors"
-            >
-              Support Login
-            </Link>
-          )}
+          <Link
+            to="/dashboard"
+            className="rounded-lg bg-[#0A3075] px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#08245A] transition-colors"
+          >
+            Open Dashboard
+          </Link>
         </div>
 
         {/* Mobile menu trigger */}
@@ -146,32 +120,13 @@ export function PublicNavbar({ variant = "landing", onSearchClick }: PublicNavba
             ))}
           </nav>
           <div className="mt-3 flex flex-col gap-2 border-t border-slate-100 pt-3">
-            {isAuthenticated ? (
-              <Link
-                to="/dashboard"
-                onClick={() => setMobileOpen(false)}
-                className="rounded-lg bg-[#0A3075] px-4 py-2.5 text-center text-sm font-semibold text-white"
-              >
-                Open Dashboard
-              </Link>
-            ) : (
-              <>
-                <Link
-                  to="/signin"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg border border-[#D4DFEE] px-4 py-2.5 text-center text-sm font-semibold text-[#0B3C91]"
-                >
-                  Support Login
-                </Link>
-                <Link
-                  to="/signup"
-                  onClick={() => setMobileOpen(false)}
-                  className="rounded-lg bg-[#0A52CC] px-4 py-2.5 text-center text-sm font-semibold text-white"
-                >
-                  Create Account
-                </Link>
-              </>
-            )}
+            <Link
+              to="/dashboard"
+              onClick={() => setMobileOpen(false)}
+              className="rounded-lg bg-[#0A3075] px-4 py-2.5 text-center text-sm font-semibold text-white"
+            >
+              Open Dashboard
+            </Link>
           </div>
         </div>
       )}

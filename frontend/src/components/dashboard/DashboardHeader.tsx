@@ -142,7 +142,7 @@ export function DashboardHeader({
           )}
         </div>
 
-        {/* Profile dropdown */}
+        {/* Profile / Workspace indicator (no sign-in required) */}
         {isAuthenticated && user ? (
           <div ref={profileRef} className="relative">
             <button
@@ -205,10 +205,16 @@ export function DashboardHeader({
           </div>
         ) : (
           <Link
-            to="/signin"
-            className="rounded-xl bg-[#0A3D91] px-4 py-2 text-xs font-semibold text-white hover:bg-[#082F72] transition-colors"
+            to="/settings"
+            className="flex items-center gap-2.5 rounded-xl py-1 pl-1 pr-2.5 hover:bg-slate-100 transition-colors"
+            title="Workspace Settings"
           >
-            Sign In
+            <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[#244E9C] text-xs font-bold text-white shadow-sm">
+              FB
+            </span>
+            <span className="hidden sm:inline text-sm font-semibold text-[#0B1D3A]">
+              FinBase
+            </span>
           </Link>
         )}
       </div>

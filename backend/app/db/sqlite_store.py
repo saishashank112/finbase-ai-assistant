@@ -235,7 +235,24 @@ class SQLiteStore:
         self, limit: int = 50, user_id: str | None = None
     ) -> list[dict[str, Any]]:
         with self._lock, self._connect() as conn:
-            if user_id is not None:
+            if user_id == "guest":
+                rows = conn.execute(
+                    """
+                    SELECT c.conversation_id, c.title, c.created_at, c.updated_at,
+                           COUNT(m.message_id) AS message_count,
+                           (SELECT m2.content FROM messages m2
+                            WHERE m2.conversation_id = c.conversation_id
+                            ORDER BY m2.created_at DESC, m2.rowid DESC LIMIT 1) AS last_content
+                    FROM conversations c
+                    LEFT JOIN messages m ON m.conversation_id = c.conversation_id
+                    WHERE c.user_id = 'guest' OR c.user_id IS NULL
+                    GROUP BY c.conversation_id
+                    ORDER BY c.updated_at DESC
+                    LIMIT ?
+                    """,
+                    (limit,),
+                ).fetchall()
+            elif user_id is not None:
                 rows = conn.execute(
                     """
                     SELECT c.conversation_id, c.title, c.created_at, c.updated_at,
@@ -427,6 +444,29 @@ class SQLiteStore:
     # Authentication: Users & Hashed Session Tokens
     # ------------------------------------------------------------------
 
+    def ensure_guest_user(self) -> dict[str, Any]:
+        """Ensure the shared non-loginable guest workspace user exists for direct dashboard use."""
+        now = _utc_now_iso()
+        with self._lock, self._connect() as conn:
+            row = conn.execute(
+                "SELECT user_id, full_name, email, created_at FROM users WHERE user_id = 'guest'"
+            ).fetchone()
+            if row is None:
+                conn.execute(
+                    """
+                    INSERT INTO users(user_id, full_name, email, password_hash, terms_accepted_at, created_at)
+                    VALUES ('guest', 'Guest', 'guest@finbase.local', '!disabled!', ?, ?)
+                    """,
+                    (now, now),
+                )
+                return {
+                    "user_id": "guest",
+                    "full_name": "Guest",
+                    "email": "guest@finbase.local",
+                    "created_at": now,
+                }
+            return dict(row)
+
     def create_user(
         self, *, full_name: str, email: str, password_hash: str
     ) -> dict[str, str]:
@@ -598,11 +638,11 @@ class SQLiteStore:
                 FROM feedback f
                 JOIN conversations c ON c.conversation_id = f.conversation_id
                 LEFT JOIN messages m ON m.message_id = f.message_id
-                WHERE c.user_id = ?
+                WHERE c.user_id = ? OR (? = 'guest' AND c.user_id IS NULL)
                 ORDER BY f.created_at DESC
                 LIMIT ?
                 """,
-                (user_id, limit),
+                (user_id, user_id, limit),
             ).fetchall()
         return [
             {
@@ -633,10 +673,10 @@ class SQLiteStore:
                 SELECT m.created_at
                 FROM messages m
                 JOIN conversations c ON c.conversation_id = m.conversation_id
-                WHERE c.user_id = ? AND m.role = 'user'
+                WHERE (c.user_id = ? OR (? = 'guest' AND c.user_id IS NULL)) AND m.role = 'user'
                 ORDER BY m.created_at DESC
                 """,
-                (user_id,),
+                (user_id, user_id),
             ).fetchall()
 
             assistant_msgs = conn.execute(
@@ -644,9 +684,9 @@ class SQLiteStore:
                 SELECT m.citations_json, m.usage_json, m.created_at
                 FROM messages m
                 JOIN conversations c ON c.conversation_id = m.conversation_id
-                WHERE c.user_id = ? AND m.role = 'assistant'
+                WHERE (c.user_id = ? OR (? = 'guest' AND c.user_id IS NULL)) AND m.role = 'assistant'
                 """,
-                (user_id,),
+                (user_id, user_id),
             ).fetchall()
 
             saved_count = conn.execute(

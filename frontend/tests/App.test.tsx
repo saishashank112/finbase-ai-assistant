@@ -1,7 +1,8 @@
-import { render, screen, fireEvent, waitFor } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 import App from "../src/App";
 import { apiService } from "../src/services/apiService";
+import { clearAccessToken, setAccessToken } from "../src/services/apiClient";
 
 Element.prototype.scrollTo = vi.fn();
 
@@ -24,29 +25,15 @@ vi.mock("../src/services/apiService", () => ({
     }),
     listConversations: vi.fn().mockResolvedValue([]),
     getMe: vi.fn().mockRejectedValue(new Error("Unauthenticated")),
-    signup: vi.fn().mockResolvedValue({
-      user: {
-        user_id: "u1",
-        full_name: "Asha Rao",
-        email: "asha@finbase.test",
-        created_at: "2026-12-25T12:00:00Z",
-      },
-      access_token: "tok",
-      token_type: "bearer",
-      expires_at: "2027-01-01T12:00:00Z",
-    }),
-    signin: vi.fn().mockRejectedValue(new Error("Invalid email address or password.")),
+    signup: vi.fn(),
+    signin: vi.fn(),
     signout: vi.fn().mockResolvedValue(undefined),
-    forgotPassword: vi
-      .fn()
-      .mockRejectedValue(
-        new Error("Password reset emails are not configured in this environment yet."),
-      ),
+    forgotPassword: vi.fn(),
     getDashboardSummary: vi.fn().mockResolvedValue({
       user: {
-        user_id: "u1",
-        full_name: "Asha Rao",
-        email: "asha@finbase.test",
+        user_id: "guest",
+        full_name: "Guest",
+        email: "guest@finbase.local",
         created_at: "2026-12-25T12:00:00Z",
       },
       activity: {
@@ -106,12 +93,13 @@ vi.mock("../src/services/apiService", () => ({
   },
 }));
 
-describe("FinBase Public Landing, Auth & Dashboard Flows", () => {
+describe("FinBase Direct Dashboard & Landing Flows", () => {
   beforeEach(() => {
-    vi.mocked(apiService.getMe).mockRejectedValue(new Error("Unauthenticated"));
+    clearAccessToken();
+    window.sessionStorage.clear();
   });
 
-  it("renders the public landing page with hero, categories, steps, and footer", async () => {
+  it("renders the public landing page with direct Open Dashboard button and no Sign In CTA", async () => {
     window.history.pushState({}, "", "/");
     render(<App />);
     expect(
@@ -120,53 +108,18 @@ describe("FinBase Public Landing, Auth & Dashboard Flows", () => {
     expect(screen.getByText(/Get Answers in 3 Simple Steps/i)).toBeInTheDocument();
     expect(screen.getByText(/Explore Support Topics/i)).toBeInTheDocument();
     expect(screen.getByText(/Ready to Get Help\?/i)).toBeInTheDocument();
-    expect(screen.getByText(/Sample Preview Quotes/i)).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Support Login/i })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Open Dashboard/i })).toHaveAttribute(
+      "href",
+      "/dashboard",
+    );
+    expect(screen.queryByRole("link", { name: /Support Login/i })).not.toBeInTheDocument();
   });
 
-  it("redirects unauthenticated access to /dashboard to /signin", async () => {
-    window.history.pushState({}, "", "/dashboard");
-    render(<App />);
-    expect(await screen.findByRole("heading", { name: /Sign In to FinBase/i })).toBeInTheDocument();
-  });
-
-  it("validates signup form fields before calling API", async () => {
-    window.history.pushState({}, "", "/signup");
-    render(<App />);
-    expect(await screen.findByRole("heading", { name: /Create Your Account/i })).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole("button", { name: /Create Account/i }));
-    expect(await screen.findByText(/Please enter your full name/i)).toBeInTheDocument();
-    expect(screen.getByText(/Please enter a valid email address/i)).toBeInTheDocument();
-    expect(screen.getByText(/Please agree to the Terms of Service/i)).toBeInTheDocument();
-
-    // Fill valid values and submit
-    fireEvent.change(screen.getByLabelText(/Full Name/i), { target: { value: "Asha Rao" } });
-    fireEvent.change(screen.getByLabelText(/Email Address/i), {
-      target: { value: "asha@finbase.test" },
-    });
-    fireEvent.change(screen.getByLabelText(/^Password$/i), { target: { value: "StrongPass1" } });
-    fireEvent.change(screen.getByLabelText(/Confirm Password/i), {
-      target: { value: "StrongPass1" },
-    });
-    fireEvent.click(screen.getByRole("checkbox"));
-    fireEvent.click(screen.getByRole("button", { name: /Create Account/i }));
-
-    await waitFor(() => expect(apiService.signup).toHaveBeenCalledTimes(1));
-  });
-
-  it("renders authenticated DashboardPage with real zero states and validates empty Ask submit", async () => {
-    vi.mocked(apiService.getMe).mockResolvedValue({
-      user_id: "u1",
-      full_name: "Asha Rao",
-      email: "asha@finbase.test",
-      created_at: "2026-12-25T12:00:00Z",
-    });
-
+  it("opens /dashboard directly without requiring sign-in and validates empty Ask submit", async () => {
     window.history.pushState({}, "", "/dashboard");
     render(<App />);
 
-    expect(await screen.findByRole("heading", { name: /Welcome, Asha Rao/i })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: /Welcome to FinBase/i })).toBeInTheDocument();
     expect(screen.getByText(/No activity yet/i)).toBeInTheDocument();
     expect(screen.getByText(/No conversations yet/i)).toBeInTheDocument();
     expect(screen.getByText(/Fixed Deposits and Wealth Products/i)).toBeInTheDocument();
@@ -176,5 +129,25 @@ describe("FinBase Public Landing, Auth & Dashboard Flows", () => {
     expect(
       await screen.findByText(/Please enter a question to ask FinBase AI Assistant/i),
     ).toBeInTheDocument();
+  });
+
+  it("redirects legacy /signin and /signup routes straight to /dashboard", async () => {
+    window.history.pushState({}, "", "/signin");
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: /Welcome to FinBase/i })).toBeInTheDocument();
+  });
+
+  it("shows authenticated user name when a valid session token is present", async () => {
+    setAccessToken("tok-user-1");
+    vi.mocked(apiService.getMe).mockResolvedValueOnce({
+      user_id: "u1",
+      full_name: "Asha Rao",
+      email: "asha@finbase.test",
+      created_at: "2026-12-25T12:00:00Z",
+    });
+
+    window.history.pushState({}, "", "/dashboard");
+    render(<App />);
+    expect(await screen.findByRole("heading", { name: /Welcome, Asha Rao/i })).toBeInTheDocument();
   });
 });

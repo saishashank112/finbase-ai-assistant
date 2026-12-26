@@ -74,10 +74,13 @@ def _signup(client: TestClient, full_name: str, email: str) -> tuple[str, str]:
 def test_dashboard_summary_saved_answers_user_isolation_and_download(tmp_path: Path):
     app = _make_app(tmp_path)
     with TestClient(app) as client:
-        # Unauthenticated dashboard, saved answers, and feedback GET require auth
-        assert client.get("/api/v1/dashboard/summary").status_code == 401
-        assert client.get("/api/v1/saved-answers").status_code == 401
-        assert client.get("/api/v1/feedback").status_code == 401
+        # Direct guest access works out of the box with zero sign-in wall
+        guest_sum = client.get("/api/v1/dashboard/summary")
+        assert guest_sum.status_code == 200
+        assert guest_sum.json()["user"]["user_id"] == "guest"
+        assert guest_sum.json()["activity"]["total_queries"] == 0
+        assert client.get("/api/v1/saved-answers").status_code == 200
+        assert client.get("/api/v1/feedback").status_code == 200
 
         token_a, user_a_id = _signup(client, "User Alpha", "alpha@finbase.test")
         client.cookies.clear()
